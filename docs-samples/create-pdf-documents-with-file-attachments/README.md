@@ -1,6 +1,6 @@
 # Create PDF Documents with File Attachments
 
-A PDF created from scratch with T:EvoPdf.Next.PdfDocument can carry arbitrary embedded files alongside its rendered content. The library exposes two complementary mechanisms.
+A PDF created from scratch with `PdfDocument` can carry arbitrary embedded files alongside its rendered content. The library exposes two complementary mechanisms.
 
 Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/create-pdf-documents-with-file-attachments.htm
 

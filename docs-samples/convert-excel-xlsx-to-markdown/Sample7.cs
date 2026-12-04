@@ -1,0 +1,1 @@
+excelToMarkdownConverter.OpenPassword = "open-password";

@@ -1,0 +1,1 @@
+pdfToMarkdownConverter.MaxPageCount = 10;

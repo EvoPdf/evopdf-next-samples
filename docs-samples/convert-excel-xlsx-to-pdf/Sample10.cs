@@ -1,1 +1,1 @@
-byte[] outPdfBuffer = excelToPdfConverter.ConvertToPdf(excelFilePath);
+excelToPdfConverter.PdfDocumentOptions.UsePrintSettingsFromExcel = false;

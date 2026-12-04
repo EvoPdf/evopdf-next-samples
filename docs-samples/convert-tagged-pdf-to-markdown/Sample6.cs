@@ -1,0 +1,1 @@
+taggedPdfToMarkdownConverter.ImageMode = TaggedPdfToMarkdownImageMode.Embed;

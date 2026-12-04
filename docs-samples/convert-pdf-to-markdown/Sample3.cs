@@ -1,0 +1,1 @@
+pdfToMarkdownConverter.ImageMode = PdfToMarkdownImageMode.Embed;

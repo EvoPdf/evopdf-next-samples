@@ -1,1 +1,1 @@
-await rtfToPdfConverter.ConvertStringToPdfFileAsync(rtfString, outputPdfFilePath);
+await rtfToPdfConverter.ConvertToPdfFileAsync(rtfBytes, outputPdfFilePath);

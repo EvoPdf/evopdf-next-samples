@@ -1,1 +1,1 @@
-await excelToPdfConverter.ConvertToPdfFileAsync(excelBytes, outputPdfFilePath);
+byte[] outPdfBuffer = excelToPdfConverter.ConvertToPdf(excelBytes);

@@ -1,0 +1,1 @@
+taggedPdfToMarkdownConverter.MaxPageCount = 10;

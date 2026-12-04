@@ -1,1 +1,1 @@
-rtfToPdfConverter.ConvertFileToPdfFile(rtfFilePath, outputPdfFilePath);
+rtfToPdfConverter.ConvertStreamToPdfFile(rtfStream, outputPdfFilePath);

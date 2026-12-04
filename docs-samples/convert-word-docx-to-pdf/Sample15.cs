@@ -1,1 +1,1 @@
-await wordToPdfConverter.ConvertToPdfFileAsync(wordFilePath, outputPdfFilePath);
+byte[] outPdfBuffer = await wordToPdfConverter.ConvertToPdfAsync(wordFilePath);

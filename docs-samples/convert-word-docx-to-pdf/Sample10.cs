@@ -1,1 +1,1 @@
-wordToPdfConverter.ConvertToPdfFile(wordBytes, outputPdfFilePath);
+byte[] outPdfBuffer = wordToPdfConverter.ConvertToPdf(wordFilePath);

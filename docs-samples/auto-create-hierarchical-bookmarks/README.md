@@ -1,6 +1,6 @@
 # Auto Create Hierarchical Bookmarks 
 
-EVO HTML to PDF Converter can be configured to automatically create a hierarchy of bookmarks in PDF document based on H1 to H6 head tags found in HTML document by simply turning on the P:EvoPdf.Next.PdfDocumentOptions.GenerateDocumentOutline option. An object of T:EvoPdf.Next.PdfDocumentOptions type is exposed by the P:EvoPdf.Next.HtmlToPdfConverter.PdfDocumentOptions property.
+EVO HTML to PDF Converter can be configured to automatically create a hierarchy of bookmarks in PDF document based on H1 to H6 head tags found in HTML document by simply turning on the `PdfDocumentOptions.GenerateDocumentOutline` option. An object of `PdfDocumentOptions` type is exposed by the `HtmlToPdfConverter.PdfDocumentOptions` property.
 
 Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/auto-create-hierarchical-bookmarks.htm
 

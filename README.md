@@ -4,7 +4,7 @@
 
 <h1 align="center">EvoPdf Next Samples</h1>
 
-<p align="center">Runnable C# samples and the complete demo application for <b>EvoPdf Next</b>, the .NET PDF library: HTML, Word, Excel, RTF and Markdown to PDF, PDF to text, search, images, PDF creation and editing, PDF/UA and PDF/A.</p>
+<p align="center">Runnable C# samples and the complete demo application for <b>EvoPdf Next</b>, the .NET PDF library: HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, PDF to text, search, images, PDF creation and editing, PDF/UA and PDF/A, tagging PDF for accessibility.</p>
 
 <p align="center">
   <a href="https://www.nuget.org/packages/EvoPdf.Next"><img src="https://img.shields.io/nuget/v/EvoPdf.Next?label=EvoPdf.Next&logo=nuget" alt="NuGet"></a>
@@ -20,12 +20,12 @@
 
 | Folder | What it is | How to use it |
 |---|---|---|
-| [`quickstarts/`](quickstarts) | 27 minimal samples, one feature each, shared by one .NET 10 console project per platform | `dotnet run --project Quickstarts_<Platform>.csproj -- <SampleName>`: the fastest way to see a feature work |
-| [`docs-samples/`](docs-samples) | The 569 code samples of 112 documentation topics, verbatim, each file in its own language (C#, shell, Dockerfile, HTML, XML, YAML, JSON) and linked to its topic | Copy into your project; read the topic for the explanation |
+| [`quickstarts/`](quickstarts) | 34 minimal samples, one feature each, shared by one .NET 10 console project per platform | `dotnet run --project Quickstarts_<Platform>.csproj -- <SampleName>`: the fastest way to see a feature work |
+| [`docs-samples/`](docs-samples) | The 639 code samples of 119 documentation topics, verbatim, each file in its own language (C#, shell, Dockerfile, HTML, XML, YAML, JSON) and linked to its topic | Copy into your project; read the topic for the explanation |
 | [`demo/`](demo) | The demo applications from the official download package: the ASP.NET Core demo that runs at [evopdf.com](https://www.evopdf.com/evopdf-next-aspnet-demo/) with the source of every demo page, plus the console demo; one source tree each, a project per platform | open the platform solution and run |
 | [`classic-demo/`](classic-demo) | The Classic demo application on the Next engine: the ASP.NET Core demo of EvoPdf Classic (`EvoPdf` namespace) on the `EvoPdf.HtmlToPdf.<Platform>` packages, the Classic API rendered by the Chromium engine of EvoPdf Next; a project per platform | open the platform solution and run; see [`classic-demo/README.md`](classic-demo/README.md) |
 
-All samples use the current API (`EvoPdf.Next` namespace, version 15.0) and read the license key from the `EVOPDF_LICENSE_KEY` environment variable; without it they run in demo mode (watermarked output).
+All samples use the current API (`EvoPdf.Next` namespace, version 15.1) and read the license key from the `EVOPDF_LICENSE_KEY` environment variable; without it they run in demo mode (watermarked output).
 
 ## Quickstarts
 
@@ -37,14 +37,14 @@ dotnet run --project Quickstarts_Windows.csproj                                 
 ```
 The samples (`quickstarts/Samples/<Name>.cs`) are shared by seven platform projects in the same folder (`Quickstarts_<Platform>.csproj`), one per NuGet package, each with its own `obj`/`bin`: the same layout as the demo applications. One project per platform keeps the build small: the package copies the native rendering runtimes into the output folder of every project that references it. Each sample file is self-contained; copy `Run` into your own project.
 
-Every sample runs without arguments: the input documents (`Files/`: the Word, Excel, RTF, Markdown and PDF documents of the demo application, a Factur-X invoice with its HTML page, the signature fields page and the sample certificate of the demo) are copied next to the executable, and results are written to an `output` folder there. Pass your own file or URL as the argument to convert something else: `Quickstarts.exe WordToPdf C:\docs\report.docx`.
+Every sample runs without arguments: the input documents (`Files/`: the Word, Excel, RTF, Markdown and PDF documents of the demo application, a report without tags, a Factur-X invoice with its HTML page, the signature fields page and the sample certificate of the demo) are copied next to the executable, and results are written to an `output` folder there. Pass your own file or URL as the argument to convert something else: `Quickstarts.exe WordToPdf C:\docs\report.docx`.
 
 | Project | Shows |
 |---|---|
 | [`HtmlToPdf.Basic`](quickstarts/Samples/HtmlToPdf.Basic.cs) | Convert a URL and an HTML string to PDF |
 | [`HtmlToPdf.PageSetup`](quickstarts/Samples/HtmlToPdf.PageSetup.cs) | The page layouts: A4 with the desktop layout of the page, a template at the page width, Save as PDF in Chrome, a receipt on one page, a page as wide as the browser window |
 | [`HtmlToPdf.HeadersFooters`](quickstarts/Samples/HtmlToPdf.HeadersFooters.cs) | HTML header and footer with page numbers |
-| [`HtmlToPdf.DynamicContent`](quickstarts/Samples/HtmlToPdf.DynamicContent.cs) | Wait for JavaScript content: conversion delay and manual triggering |
+| [`HtmlToPdf.DynamicContent`](quickstarts/Samples/HtmlToPdf.DynamicContent.cs) | Wait for JavaScript content: conversion delay, waiting for an element and manual triggering |
 | [`HtmlToPdf.RenderingModes`](quickstarts/Samples/HtmlToPdf.RenderingModes.cs) | The persistent renderer process: global settings, start before the first conversion, replacements and status |
 | [`HtmlToPdf.Parallel`](quickstarts/Samples/HtmlToPdf.Parallel.cs) | Convert several URLs in parallel and merge them into one PDF |
 | [`HtmlToPdf.Standards`](quickstarts/Samples/HtmlToPdf.Standards.cs) | PDF/UA and PDF/A output |
@@ -52,11 +52,16 @@ Every sample runs without arguments: the input documents (`Files/`: the Word, Ex
 | [`HtmlToPdf.DigitalSignature`](quickstarts/Samples/HtmlToPdf.DigitalSignature.cs) | PAdES digital signature with a visible appearance; B-B, or B-T with a timestamp server URL as second argument |
 | [`HtmlToPdf.ElectronicInvoice`](quickstarts/Samples/HtmlToPdf.ElectronicInvoice.cs) | Factur-X / ZUGFeRD electronic invoice: the invoice page from HTML with the invoice XML embedded, PDF/A-3 and PDF/UA-1 |
 | [`HtmlToImage`](quickstarts/Samples/HtmlToImage.cs) | HTML page to PNG screenshot |
+| [`HtmlToMarkdown`](quickstarts/Samples/HtmlToMarkdown.cs) | Convert a web page and an HTML string to Markdown, with the main content selected by a CSS selector |
 | [`WordToPdf`](quickstarts/Samples/WordToPdf.cs) | Word DOCX to PDF |
 | [`ExcelToPdf`](quickstarts/Samples/ExcelToPdf.cs) | Excel XLSX to PDF |
 | [`RtfToPdf`](quickstarts/Samples/RtfToPdf.cs) | RTF to PDF |
 | [`MarkdownToPdf`](quickstarts/Samples/MarkdownToPdf.cs) | Markdown to PDF |
+| [`WordToMarkdown`](quickstarts/Samples/WordToMarkdown.cs) | Word DOCX to Markdown, with the pictures saved as files |
+| [`ExcelToMarkdown`](quickstarts/Samples/ExcelToMarkdown.cs) | Excel XLSX to Markdown: each worksheet as tables under a heading with its name |
+| [`RtfToMarkdown`](quickstarts/Samples/RtfToMarkdown.cs) | RTF to Markdown |
 | [`PdfProcessor.PdfToText`](quickstarts/Samples/PdfProcessor.PdfToText.cs) | Extract text from a PDF, original layout or reading order |
+| [`PdfProcessor.PdfToMarkdown`](quickstarts/Samples/PdfProcessor.PdfToMarkdown.cs) | PDF to Markdown with headings, lists, tables and links found from the page content, the images saved as PNG files |
 | [`PdfProcessor.FindText`](quickstarts/Samples/PdfProcessor.FindText.cs) | Search text in a PDF and print the position of every match |
 | [`PdfProcessor.PdfToImage`](quickstarts/Samples/PdfProcessor.PdfToImage.cs) | Render PDF pages to PNG images |
 | [`PdfProcessor.ExtractImages`](quickstarts/Samples/PdfProcessor.ExtractImages.cs) | Extract the images embedded in a PDF |
@@ -68,6 +73,8 @@ Every sample runs without arguments: the input documents (`Files/`: the Word, Ex
 | [`PdfMerge.PageRanges`](quickstarts/Samples/PdfMerge.PageRanges.cs) | Merge documents, a blank page and selected pages, with bookmarks for the parts |
 | [`PdfSplit`](quickstarts/Samples/PdfSplit.cs) | Extract pages by page ranges and split a PDF into single page documents |
 | [`PdfRedactor.Redact`](quickstarts/Samples/PdfRedactor.Redact.cs) | Permanently remove a name, email addresses, phone numbers and IBANs from a PDF |
+| [`PdfTagger.AutoTag`](quickstarts/Samples/PdfTagger.AutoTag.cs) | Tag a PDF without tags for accessibility, save it as PDF/UA-1 and print what was tagged |
+| [`TaggedPdfToMarkdown`](quickstarts/Samples/TaggedPdfToMarkdown.cs) | Tagged PDF to Markdown using the structure of the document; the sample report is tagged first |
 
 ## Running the demo applications
 
@@ -123,24 +130,31 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Apply Redaction Annotations in PDF](docs-samples/apply-redaction-annotations-in-pdf) | 3 |
 | [Auto Create Hierarchical Bookmarks](docs-samples/auto-create-hierarchical-bookmarks) | 3 |
 | [Auto Create Table of Contents](docs-samples/auto-create-table-of-contents) | 10 |
+| [Auto Tag PDF for Accessibility](docs-samples/auto-tag-pdf-for-accessibility) | 5 |
 | [Avoid Page Breaks Inside HTML Elements Using CSS](docs-samples/avoid-page-break-inside-elements-uising-css) | 2 |
 | [Build and Publish Demo Applications](docs-samples/build-and-publish-demo-applications) | 33 |
 | [Convert a HTML Page to PDF in Same Session](docs-samples/convert-html-page-to-pdf-in-same-session) | 2 |
-| [Convert Excel XLSX to PDF](docs-samples/convert-excel-xlsx-to-pdf) | 19 |
+| [Convert Excel XLSX to Markdown](docs-samples/convert-excel-xlsx-to-markdown) | 9 |
+| [Convert Excel XLSX to PDF](docs-samples/convert-excel-xlsx-to-pdf) | 26 |
 | [Convert HTML Pages with Authentication](docs-samples/convert-html-pages-with-authentication) | 2 |
 | [Convert HTML through a Proxy Server](docs-samples/convert-html-through-proxy-server) | 1 |
+| [Convert HTML to Markdown](docs-samples/convert-html-to-markdown) | 8 |
 | [Convert HTML with SVG to PDF](docs-samples/convert-html-with-svg-to-pdf) | 1 |
 | [Convert HTML with Web Fonts to PDF](docs-samples/convert-html-with-web-fonts-to-pdf) | 1 |
 | [Convert Internal Links from HTML to PDF](docs-samples/convert-internal-links-from-html-to-pdf) | 1 |
-| [Convert Markdown to PDF](docs-samples/convert-markdown-to-pdf) | 14 |
+| [Convert Markdown to PDF](docs-samples/convert-markdown-to-pdf) | 16 |
 | [Convert Multiple HTML Pages to PDF in Parallel](docs-samples/convert-multiple-html-to-pdf-in-parallel) | 1 |
 | [Convert Multiple HTML to a Single PDF](docs-samples/merge-multiple-html-to-pdf) | 1 |
 | [Convert PDF Pages to Images](docs-samples/convert-pdf-pages-to-images) | 27 |
+| [Convert PDF to Markdown](docs-samples/convert-pdf-to-markdown) | 10 |
 | [Convert PDF to Text](docs-samples/convert-pdf-to-text) | 20 |
-| [Convert RTF to PDF](docs-samples/convert-rtf-to-pdf) | 24 |
+| [Convert RTF to Markdown](docs-samples/convert-rtf-to-markdown) | 7 |
+| [Convert RTF to PDF](docs-samples/convert-rtf-to-pdf) | 26 |
 | [Convert RTF to PDF with Document Headers and Footers](docs-samples/convert-rtf-to-pdf-with-document-headers-and-footers) | 3 |
+| [Convert Tagged PDF to Markdown](docs-samples/convert-tagged-pdf-to-markdown) | 10 |
 | [Convert the Current HTML Page to PDF](docs-samples/convert-current-html-page-to-pdf) | 1 |
-| [Convert Word DOCX to PDF](docs-samples/convert-word-docx-to-pdf) | 17 |
+| [Convert Word DOCX to Markdown](docs-samples/convert-word-docx-to-markdown) | 7 |
+| [Convert Word DOCX to PDF](docs-samples/convert-word-docx-to-pdf) | 19 |
 | [Convert Word to PDF with Document Fonts](docs-samples/convert-word-to-pdf-with-document-fonts) | 4 |
 | [Convert Word to PDF with Document Headers and Footers](docs-samples/convert-word-to-pdf-with-document-headers-and-footers) | 3 |
 | [Convert Word to PDF with Outline, Open Action and Attachments](docs-samples/convert-word-to-pdf-with-outline-open-action-and-attachments) | 5 |
@@ -193,7 +207,7 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Select HTML Elements to Exclude from Image](docs-samples/select-html-elements-to-exclude-from-image) | 1 |
 | [Select HTML Elements to Exclude from PDF](docs-samples/select-html-elements-to-exclude-from-pdf) | 1 |
 | [Select Media Type for Screen or Print](docs-samples/select-media-type-for-screen-or-print) | 2 |
-| [Set PDF Viewer Preferences for the Generated PDF Document](docs-samples/set-pdf-viewer-preferences) | 2 |
+| [Set PDF Viewer Preferences for the Generated PDF Document](docs-samples/set-pdf-viewer-preferences) | 3 |
 | [Set Permissions and Password of the Generated PDF Document](docs-samples/set-pdf-permissions-and-password) | 2 |
 | [Split PDF Documents](docs-samples/split-pdf-documents) | 3 |
 | [Using EvoPdf Next for .NET in Amazon ECS on AWS Fargate](docs-samples/publish-to-amazon-ecs) | 9 |

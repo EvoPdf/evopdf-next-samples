@@ -1,0 +1,1 @@
+rtfToMarkdownConverter.ImageMode = RtfToMarkdownImageMode.Embed;

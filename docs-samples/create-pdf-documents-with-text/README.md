@@ -1,6 +1,6 @@
 # Create PDF Documents with Text
 
-The T:EvoPdf.Next.PdfDocument class lets you build a PDF from scratch and add content elements through a small object-oriented API.
+The `PdfDocument` class lets you build a PDF from scratch and add content elements through a small object-oriented API.
 
 Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/create-pdf-documents-with-text.htm
 

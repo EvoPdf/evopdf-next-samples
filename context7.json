@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "EvoPdf Next Samples",
-  "description": "Runnable C# samples for EvoPdf Next (.NET PDF library): HTML, Word, Excel, RTF and Markdown to PDF, e-invoices, digital signatures, PDF to text and image, PDF creation, editing, forms, merge, split and redaction, the Classic API on the Next engine, cloud deployment",
+  "description": "Runnable C# samples for EvoPdf Next (.NET PDF library): HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, e-invoices, digital signatures, PDF to text and image, PDF creation, editing, forms, merge, split, redaction and tagging for accessibility, the Classic API on the Next engine, cloud deployment",
   "folders": [
     "quickstarts",
     "docs-samples"

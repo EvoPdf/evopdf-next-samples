@@ -1,1 +1,1 @@
-byte[] outPdfBuffer = rtfToPdfConverter.ConvertStreamToPdf(rtfStream);
+rtfToPdfConverter.PdfDocumentOptions.PdfStandard = PdfStandard.PdfUa1;

@@ -17,6 +17,9 @@ namespace EvoPdf.Next.Samples
             converter.NavigationTimeout = 120;      // seconds
             converter.ConversionDelay = 2;          // wait 2 s after load for scripts to finish
 
+            // Alternative: start the conversion when the page contains an element matching a CSS selector
+            // converter.WaitForSelector = "#content-loaded";
+
             // Alternative: the page decides when it is ready and calls evoPdfConverter_startConversion()
             // converter.TriggeringMode = TriggeringMode.Manual;
 

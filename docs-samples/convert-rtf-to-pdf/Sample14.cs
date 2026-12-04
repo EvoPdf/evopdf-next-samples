@@ -1,1 +1,1 @@
-byte[] outPdfBuffer = await rtfToPdfConverter.ConvertToPdfAsync(rtfBytes);
+rtfToPdfConverter.ConvertStringToPdfFile(rtfString, outputPdfFilePath);

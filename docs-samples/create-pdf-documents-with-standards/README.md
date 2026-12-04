@@ -1,6 +1,6 @@
 # Create PDF/UA and PDF/A Documents
 
-A PDF created from scratch with T:EvoPdf.Next.PdfDocument can target an accessibility (PDF/UA) or archival (PDF/A) standard simply by setting the P:EvoPdf.Next.PdfDocumentCreateSettings.PdfStandard property on the T:EvoPdf.Next.PdfDocumentCreateSettings passed to the constructor. The library produces a document that conforms to the selected standard.
+A PDF created from scratch with `PdfDocument` can target an accessibility (PDF/UA) or archival (PDF/A) standard simply by setting the `PdfDocumentCreateSettings.PdfStandard` property on the `PdfDocumentCreateSettings` passed to the constructor. The library produces a document that conforms to the selected standard.
 
 Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/create-pdf-documents-with-standards.htm
 

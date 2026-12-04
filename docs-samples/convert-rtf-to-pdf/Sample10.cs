@@ -1,1 +1,1 @@
-rtfToPdfConverter.ConvertToPdfFile(rtfBytes, outputPdfFilePath);
+byte[] outPdfBuffer = rtfToPdfConverter.ConvertFileToPdf(rtfFilePath);

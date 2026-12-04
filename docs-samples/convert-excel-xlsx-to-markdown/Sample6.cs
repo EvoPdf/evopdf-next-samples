@@ -1,0 +1,1 @@
+excelToMarkdownConverter.RecalculateFormulas = true;

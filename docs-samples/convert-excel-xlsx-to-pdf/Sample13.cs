@@ -1,1 +1,1 @@
-excelToPdfConverter.ConvertToPdfFile(excelFilePath, outputPdfFilePath);
+excelToPdfConverter.OpenPassword = "password";

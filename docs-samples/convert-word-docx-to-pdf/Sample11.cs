@@ -1,1 +1,1 @@
-wordToPdfConverter.ConvertToPdfFile(wordFilePath, outputPdfFilePath);
+File.WriteAllBytes("output.pdf", outPdfBuffer);

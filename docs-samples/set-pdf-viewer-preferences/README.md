@@ -7,4 +7,5 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/set-pdf-viewer
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.cs` | Set the Window and Reading Options | 5 |
-| `Sample2.cs` | Code Sample - Set PDF Viewer Preferences for the Generated PDF Document | 110 |
+| `Sample2.cs` | Print the Pages at Their Actual Size | 1 |
+| `Sample3.cs` | Code Sample - Set PDF Viewer Preferences for the Generated PDF Document | 114 |

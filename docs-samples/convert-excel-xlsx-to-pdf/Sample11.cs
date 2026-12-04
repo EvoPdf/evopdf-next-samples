@@ -1,1 +1,1 @@
-File.WriteAllBytes("output.pdf", outPdfBuffer);
+excelToPdfConverter.PdfDocumentOptions.UseHeaderFooterFromExcel = false;

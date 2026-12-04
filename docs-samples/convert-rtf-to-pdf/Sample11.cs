@@ -1,1 +1,1 @@
-rtfToPdfConverter.ConvertStreamToPdfFile(rtfStream, outputPdfFilePath);
+File.WriteAllBytes("output.pdf", outPdfBuffer);

@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <!-- macOS (Apple Silicon) -->
-    <PackageReference Include="EvoPdf.Next.MacOS" Version="15.0.3" />
+    <PackageReference Include="EvoPdf.Next.MacOS" Version="15.1.0" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

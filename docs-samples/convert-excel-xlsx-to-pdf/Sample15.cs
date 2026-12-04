@@ -1,1 +1,1 @@
-byte[] outPdfBuffer = await excelToPdfConverter.ConvertToPdfAsync(excelFilePath);
+excelToPdfConverter.PdfDocumentOptions.PdfStandard = PdfStandard.PdfUa1;

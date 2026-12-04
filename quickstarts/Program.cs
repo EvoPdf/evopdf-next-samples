@@ -6,8 +6,10 @@ using EvoPdf.Next.Samples;
 
 var samples = new Dictionary<string, Action<string[]>>(StringComparer.OrdinalIgnoreCase)
 {
+    ["ExcelToMarkdown"] = ExcelToMarkdown.Run,
     ["ExcelToPdf"] = ExcelToPdf.Run,
     ["HtmlToImage"] = HtmlToImage.Run,
+    ["HtmlToMarkdown"] = HtmlToMarkdown.Run,
     ["HtmlToPdf.Basic"] = HtmlToPdf_Basic.Run,
     ["HtmlToPdf.DigitalSignature"] = HtmlToPdf_DigitalSignature.Run,
     ["HtmlToPdf.DynamicContent"] = HtmlToPdf_DynamicContent.Run,
@@ -28,10 +30,15 @@ var samples = new Dictionary<string, Action<string[]>>(StringComparer.OrdinalIgn
     ["PdfProcessor.ExtractImages"] = PdfProcessor_ExtractImages.Run,
     ["PdfProcessor.FindText"] = PdfProcessor_FindText.Run,
     ["PdfProcessor.PdfToImage"] = PdfProcessor_PdfToImage.Run,
+    ["PdfProcessor.PdfToMarkdown"] = PdfProcessor_PdfToMarkdown.Run,
     ["PdfProcessor.PdfToText"] = PdfProcessor_PdfToText.Run,
     ["PdfRedactor.Redact"] = PdfRedactor_Redact.Run,
     ["PdfSplit"] = PdfSplit_Pages.Run,
+    ["PdfTagger.AutoTag"] = PdfTagger_AutoTag.Run,
+    ["RtfToMarkdown"] = RtfToMarkdown.Run,
     ["RtfToPdf"] = RtfToPdf.Run,
+    ["TaggedPdfToMarkdown"] = TaggedPdfToMarkdown.Run,
+    ["WordToMarkdown"] = WordToMarkdown.Run,
     ["WordToPdf"] = WordToPdf.Run,
 };
 

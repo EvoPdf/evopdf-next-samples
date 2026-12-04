@@ -1,0 +1,1 @@
+wordToMarkdownConverter.ImageMode = WordToMarkdownImageMode.Embed;

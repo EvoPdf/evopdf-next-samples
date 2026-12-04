@@ -1,1 +1,1 @@
-File.WriteAllBytes("output.pdf", outPdfBuffer);
+byte[] outPdfBuffer = rtfToPdfConverter.ConvertStringToPdf(rtfString);

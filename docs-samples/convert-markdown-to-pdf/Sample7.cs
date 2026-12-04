@@ -1,1 +1,1 @@
-File.WriteAllBytes("output.pdf", outPdfBuffer);
+markdownToPdfConverter.PdfDocumentOptions.PdfStandard = PdfStandard.PdfUa1;

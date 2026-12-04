@@ -1,0 +1,1 @@
+excelToMarkdownConverter.ImageMode = ExcelToMarkdownImageMode.Embed;

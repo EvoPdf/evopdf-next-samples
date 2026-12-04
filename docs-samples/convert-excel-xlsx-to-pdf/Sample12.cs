@@ -1,1 +1,1 @@
-excelToPdfConverter.ConvertToPdfFile(excelBytes, outputPdfFilePath);
+excelToPdfConverter.PdfDocumentOptions.RecalculateFormulas = true;
