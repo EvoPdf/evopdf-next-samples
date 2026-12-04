@@ -1,6 +1,6 @@
 # EvoPdf Classic demo on the Next engine
 
-The ASP.NET Core demo application of EvoPdf Classic, built on the `EvoPdf.HtmlToPdf` platform packages, from the download package on evopdf.com (`EvoPdf-Classic-Demo-v15.0.3.zip`). The application keeps the Classic API, the `EvoPdf` namespace included, and the pages render with the Chromium engine of EvoPdf Next. It is the same application a Classic customer runs after changing the package reference, so its pages show how a Classic application looks on the new engine.
+The ASP.NET Core demo application of EvoPdf Classic, built on the `EvoPdf.HtmlToPdf` platform packages, from the Classic demo download package on evopdf.com. The application keeps the Classic API, the `EvoPdf` namespace included, and the pages render with the Chromium engine of EvoPdf Next. It is the same application a Classic customer runs after changing the package reference, so its pages show how a Classic application looks on the new engine.
 
 | Project suffix | Package | Runs on |
 |---|---|---|

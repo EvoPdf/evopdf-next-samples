@@ -15,7 +15,7 @@
   <ItemGroup>
     <!-- The EvoPdf API on the Chromium engine of EvoPdf Next -->
     <!-- Windows ARM64 -->
-    <PackageReference Include="EvoPdf.HtmlToPdf.Windows.Arm64" Version="15.0.3" />
+    <PackageReference Include="EvoPdf.HtmlToPdf.Windows.Arm64" Version="15.1.0" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk.Web" />
