@@ -1,6 +1,6 @@
 # EvoPdf Next demo applications
 
-The .NET 10 demo applications from the official download package (`EvoPdf-Next-v15.0.3.zip`): one source tree each, with a project file per target platform in the same folder (each project keeps its own `obj`/`bin`, so they build side by side).
+The .NET 10 demo applications from the official download package (`EvoPdf-Next-v15.1.0.zip`): one source tree each, with a project file per target platform in the same folder (each project keeps its own `obj`/`bin`, so they build side by side).
 
 | Project suffix | Package | Runs on |
 |---|---|---|
@@ -10,7 +10,7 @@ The .NET 10 demo applications from the official download package (`EvoPdf-Next-v
 | `_MultiPlatform` / `_MultiPlatform.Arm64` | `EvoPdf.Next` / `.Windows.Arm64` + `.Linux.Arm64` | Windows + Linux from one build |
 
 ## AspNetDemo
-The ASP.NET Core MVC application that runs at [evopdf.com](https://www.evopdf.com/evopdf-next-aspnet-demo/), with the C# source of every demo page under `Controllers/` (HTML to PDF with electronic invoices and digital signatures, HTML to Image, PDF Creator, PDF Editor with forms, page operations, merge and split, Word / Excel / RTF / Markdown to PDF, Redact PDF, PDF to Text, Find Text, PDF to Image, Extract PDF Images). Global Settings sets the license key, the HTML rendering mode and the maximum parallel conversions for the whole application; Persistent Renderer Process shows the state of the renderer process and its replacements; HTML to PDF Benchmark converts the same document on several threads and reports the throughput and the latency.
+The ASP.NET Core MVC application that runs at [evopdf.com](https://www.evopdf.com/evopdf-next-aspnet-demo/), with the C# source of every demo page under `Controllers/` (HTML to PDF with electronic invoices and digital signatures, HTML to Image, HTML to Markdown, PDF Creator, PDF Editor with forms, page operations, merge and split, Word / Excel / RTF / Markdown to PDF, Word / Excel / RTF to Markdown, Redact PDF, Tag PDF, PDF to Text, PDF to Markdown, Find Text, PDF to Image, Extract PDF Images). Global Settings sets the license key, the HTML rendering mode and the maximum parallel conversions for the whole application; Persistent Renderer Process shows the state of the renderer process and its replacements; HTML to PDF Benchmark converts the same document on several threads and reports the throughput and the latency.
 
 `wwwroot` (styles, images, the demo input files) is not copied to `bin` by a build; ASP.NET Core serves it from the project folder at development time; so run the application in one of these ways, not by starting the executable from `bin`:
 - **Visual Studio**: open the platform solution from the repository root (`EvoPdf.Next.Samples.<Platform>.sln`), set `EvoPdf_Next_AspNetDemo_<Platform>` as the startup project, F5.
@@ -37,4 +37,4 @@ dotnet run --project EvoPdf_Next_ConsoleDemo_Linux.csproj -- /outFileName:chrome
 dotnet run --project EvoPdf_Next_ConsoleDemo_Linux.csproj -- /outFileName:window.pdf /layout:PageWidthFromBrowserWindow /singlePage:true https://www.evopdf.com
 ```
 
-On Linux install the [system packages](https://www.evopdf.com/help/evopdf-next-dotnet/html/getting-started-on-linux.htm) first. The download package on evopdf.com also contains the .NET 8 variants of the same sources. Without a license the library runs in demo mode and stamps the generated documents. The ASP.NET demo applies the key in one place, the `DemoSettings` class in `Models/Settings`, and it can also be changed at runtime on the Global Settings page. The console demo sets it at the start of `Program.cs`.
+On Linux install the [system packages](https://www.evopdf.com/help/evopdf-next-dotnet/html/getting-started-on-linux.htm) first. The download package on evopdf.com also contains the .NET 8 variants of the same sources. For .NET 11, set `TargetFramework` to `net11.0` in a project file and build it with the .NET 11 SDK. Without a license the library runs in demo mode and stamps the generated documents. The ASP.NET demo applies the key in one place, the `DemoSettings` class in `Models/Settings`, and it can also be changed at runtime on the Global Settings page. The console demo sets it at the start of `Program.cs`.

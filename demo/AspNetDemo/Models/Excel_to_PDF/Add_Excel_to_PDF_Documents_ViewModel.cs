@@ -18,6 +18,8 @@ namespace EvoPdf_Next_AspNetDemo.Models.Excel_to_PDF
         public bool PageBreakBetweenWorksheets { get; set; } = true;
         public bool DisplayWorksheetTitle { get; set; } = true;
         public bool FitWideContentToPage { get; set; } = true;
+        public bool UsePrintLayoutFromExcel { get; set; } = false;
+        public bool RecalculateFormulas { get; set; } = false;
 
         public PdfStandard PdfStandard { get; set; } = PdfStandard.None;
     }

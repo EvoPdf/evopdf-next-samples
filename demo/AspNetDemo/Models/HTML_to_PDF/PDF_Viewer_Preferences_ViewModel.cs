@@ -17,5 +17,6 @@ namespace EvoPdf_Next_AspNetDemo.Models.HTML_to_PDF
         public bool FitWindow { get; set; } = false;
         public string NonFullScreenPageMode { get; set; } = "UseNone";
         public string Direction { get; set; } = "L2R";
+        public string PrintScaling { get; set; } = "AppDefault";
     }
 }

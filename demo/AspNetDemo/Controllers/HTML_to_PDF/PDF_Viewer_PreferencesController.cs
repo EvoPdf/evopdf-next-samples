@@ -59,6 +59,10 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.HTML_to_PDF
             // The reading order of the pages, left to right or right to left
             htmlToPdfConverter.PdfViewerPreferences.Direction = model.Direction == "R2L" ? ViewerTextOrder.R2L : ViewerTextOrder.L2R;
 
+            // The page scaling selected by default in the print dialog of the viewer. With None the pages are
+            // printed at their actual size, as labels and forms printed on preprinted paper need
+            htmlToPdfConverter.PdfViewerPreferences.PrintScaling = model.PrintScaling == "None" ? ViewerPrintScaling.None : ViewerPrintScaling.AppDefault;
+
             // Convert the HTML page to a PDF document in a memory buffer
             byte[] outPdfBuffer = htmlToPdfConverter.ConvertUrl(model.Url);
 

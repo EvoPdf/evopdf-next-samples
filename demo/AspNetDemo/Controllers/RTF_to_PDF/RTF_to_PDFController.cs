@@ -206,7 +206,6 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.RTF_to_PDF
             rtfToPdfConverter.PdfDocumentOptions.PdfHtmlHeader.ShowInEvenPages = model.ShowHeaderInEvenPages;
 
             // Reserve space for the header on all pages, regardless of visibility
-            // If false, the document will be rendered using print styles instead of screen styles
             rtfToPdfConverter.PdfDocumentOptions.PdfHtmlHeader.ReserveSpaceAlways = model.ReserveHeaderSpace;
 
             // Optimize the header rendering time by providing a hint if the HTML template contains variables such as { page_number} or { total_pages}
@@ -269,7 +268,6 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.RTF_to_PDF
                 rtfToPdfConverter.PdfDocumentOptions.PdfHtmlFooter.ShowInEvenPages = model.ShowFooterInEvenPages;
 
                 // Reserve space for the footer on all pages, regardless of visibility
-                // If false, the document will be rendered using print styles instead of screen styles
                 rtfToPdfConverter.PdfDocumentOptions.PdfHtmlFooter.ReserveSpaceAlways = model.ReserveFooterSpace;
 
                 // Optimize the footer rendering time by providing a hint if the HTML template contains variables such as { page_number} or { total_pages}

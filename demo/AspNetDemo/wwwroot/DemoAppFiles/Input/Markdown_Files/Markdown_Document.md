@@ -33,7 +33,7 @@ The compatibility list of this multi-platform metapackage package includes the f
 
 * Windows 10, 11 and Windows Server 2016 to 2025
 * Linux x64 distributions
-* .NET 10.0, 9.0, 8.0, 7.0, 6.0 and .NET Standard 2.0
+* .NET 11.0, 10.0, 9.0, 8.0, 7.0, 6.0 and .NET Standard 2.0
 * .NET Framework 4.6.2 to 4.8.1
 * Azure App Service and Azure Functions
 * Virtual Machines

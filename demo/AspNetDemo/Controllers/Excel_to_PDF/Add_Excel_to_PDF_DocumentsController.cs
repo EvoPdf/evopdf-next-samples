@@ -99,7 +99,11 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.Excel_to_PDF
                 // The worksheets to render and how they are separated
                 ConvertOnlyFirstWorksheet = model.ConvertOnlyFirstWorksheet,
                 PageBreakBetweenWorksheets = model.PageBreakBetweenWorksheets,
-                DisplayWorksheetTitle = model.DisplayWorksheetTitle
+                DisplayWorksheetTitle = model.DisplayWorksheetTitle,
+                // The worksheets are laid out as Excel prints them or take the width of the content area
+                UsePrintLayoutFromExcel = model.UsePrintLayoutFromExcel,
+                // The formulas are calculated again or the results stored in the workbook are used
+                RecalculateFormulas = model.RecalculateFormulas
             };
 
             PdfContentRenderInfo excelRenderInfo = pdfDocument.AddExcel(excelElement);

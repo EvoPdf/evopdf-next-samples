@@ -69,6 +69,18 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.Excel_to_PDF
             // Set whether an element wider than the page, such as a picture, is scaled down to the width of the page or the content keeps its size
             excelToPdfConverter.PdfDocumentOptions.FitWideContentToPage = model.FitWideContentToPage;
 
+            // Set whether the worksheets are laid out as Excel prints them, with the columns that do not fit on a page continued on the next pages
+            excelToPdfConverter.PdfDocumentOptions.UsePrintLayoutFromExcel = model.UsePrintLayoutFromExcel;
+
+            // Set whether the print area, the manual page breaks and the repeated rows of the worksheets are applied
+            excelToPdfConverter.PdfDocumentOptions.UsePrintSettingsFromExcel = model.UsePrintSettingsFromExcel;
+
+            // Set whether the header and footer of the worksheet are rendered on the PDF pages
+            excelToPdfConverter.PdfDocumentOptions.UseHeaderFooterFromExcel = model.UseHeaderFooterFromExcel;
+
+            // Set whether the formulas are calculated again instead of using the results stored in the workbook
+            excelToPdfConverter.PdfDocumentOptions.RecalculateFormulas = model.RecalculateFormulas;
+
             if (!excelToPdfConverter.PdfDocumentOptions.UsePageSettingsFromExcel)
             {
                 // Set PDF page size which can be a predefined size like A4 or a custom size in points 
@@ -221,7 +233,6 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.Excel_to_PDF
             excelToPdfConverter.PdfDocumentOptions.PdfHtmlHeader.ShowInEvenPages = model.ShowHeaderInEvenPages;
 
             // Reserve space for the header on all pages, regardless of visibility
-            // If false, the document will be rendered using print styles instead of screen styles
             excelToPdfConverter.PdfDocumentOptions.PdfHtmlHeader.ReserveSpaceAlways = model.ReserveHeaderSpace;
 
             // Optimize the header rendering time by providing a hint if the HTML template contains variables such as { page_number} or { total_pages}
@@ -284,7 +295,6 @@ namespace EvoPdf_Next_AspNetDemo.Controllers.Excel_to_PDF
                 excelToPdfConverter.PdfDocumentOptions.PdfHtmlFooter.ShowInEvenPages = model.ShowFooterInEvenPages;
 
                 // Reserve space for the footer on all pages, regardless of visibility
-                // If false, the document will be rendered using print styles instead of screen styles
                 excelToPdfConverter.PdfDocumentOptions.PdfHtmlFooter.ReserveSpaceAlways = model.ReserveFooterSpace;
 
                 // Optimize the footer rendering time by providing a hint if the HTML template contains variables such as { page_number} or { total_pages}

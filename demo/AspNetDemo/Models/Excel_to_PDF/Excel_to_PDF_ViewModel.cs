@@ -17,6 +17,10 @@ namespace EvoPdf_Next_AspNetDemo.Models.Excel_to_PDF
         public bool PageBreakBetweenWorksheets { get; set; } = true;
         public bool DisplayWorksheetTitle { get; set; } = true;
         public bool FitWideContentToPage { get; set; } = true;
+        public bool UsePrintLayoutFromExcel { get; set; } = true;
+        public bool UsePrintSettingsFromExcel { get; set; } = true;
+        public bool UseHeaderFooterFromExcel { get; set; } = true;
+        public bool RecalculateFormulas { get; set; } = false;
 
         public string PdfPageSize { get; set; } = "A4";
         public string PdfPageOrientation { get; set; } = "Portrait";
