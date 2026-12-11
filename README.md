@@ -4,7 +4,7 @@
 
 <h1 align="center">EvoPdf Next Samples</h1>
 
-<p align="center">Runnable C# samples and the complete demo application for <b>EvoPdf Next</b>, the .NET PDF library: HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, PDF to text, search, images, PDF creation and editing, PDF/UA and PDF/A, tagging PDF for accessibility.</p>
+<p align="center">Runnable C# samples and the complete demo application for <b>EvoPdf Next</b>, the .NET PDF library: HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, PDF to text, search, images, PDF creation and editing, PDF/UA and PDF/A, tagging PDF for accessibility. With quickstarts for the EvoPdf Next libraries for <b>Java, Python, Node.js, PHP and Go</b> and for the .NET client.</p>
 
 <p align="center">
   <a href="https://www.nuget.org/packages/EvoPdf.Next"><img src="https://img.shields.io/nuget/v/EvoPdf.Next?label=EvoPdf.Next&logo=nuget" alt="NuGet"></a>
@@ -16,16 +16,17 @@
 
 ---
 
-## Four kinds of samples
+## Five kinds of samples
 
 | Folder | What it is | How to use it |
 |---|---|---|
 | [`quickstarts/`](quickstarts) | 34 minimal samples, one feature each, shared by one .NET 10 console project per platform | `dotnet run --project Quickstarts_<Platform>.csproj -- <SampleName>`: the fastest way to see a feature work |
-| [`docs-samples/`](docs-samples) | The 639 code samples of 119 documentation topics, verbatim, each file in its own language (C#, shell, Dockerfile, HTML, XML, YAML, JSON) and linked to its topic | Copy into your project; read the topic for the explanation |
+| [`docs-samples/`](docs-samples) | The 734 code samples of 131 documentation topics, verbatim, each file in its own language (C#, Java, Python, JavaScript, PHP, Go, shell, PowerShell, Dockerfile, HTML, XML, YAML, JSON) and linked to its topic | Copy into your project; read the topic for the explanation |
 | [`demo/`](demo) | The demo applications from the official download package: the ASP.NET Core demo that runs at [evopdf.com](https://www.evopdf.com/evopdf-next-aspnet-demo/) with the source of every demo page, plus the console demo; one source tree each, a project per platform | open the platform solution and run |
 | [`classic-demo/`](classic-demo) | The Classic demo application on the Next engine: the ASP.NET Core demo of EvoPdf Classic (`EvoPdf` namespace) on the `EvoPdf.HtmlToPdf.<Platform>` packages, the Classic API rendered by the Chromium engine of EvoPdf Next; a project per platform | open the platform solution and run; see [`classic-demo/README.md`](classic-demo/README.md) |
+| [`service-clients/`](service-clients) | One program in each of the other languages: Java, Python, Node.js, PHP and Go, plus the .NET client. Each one runs the main operations one after another: HTML, Word and Markdown to PDF, HTML to Markdown and to image, creating, editing, merging, splitting, redacting and tagging PDF documents. They use EvoPdf Next through the EvoPdf Next Self-hosted Service, which you run on your own machines | start the service, then run the sample of your language; see [`service-clients/README.md`](service-clients/README.md) |
 
-All samples use the current API (`EvoPdf.Next` namespace, version 15.1) and read the license key from the `EVOPDF_LICENSE_KEY` environment variable; without it they run in demo mode (watermarked output).
+The C# samples use the current API (`EvoPdf.Next` namespace, version 15.1) and read the license key from the `EVOPDF_LICENSE_KEY` environment variable; without it they run in demo mode (watermarked output). The samples in the other languages take the license key from the service they connect to.
 
 ## Quickstarts
 
@@ -75,6 +76,30 @@ Every sample runs without arguments: the input documents (`Files/`: the Word, Ex
 | [`PdfRedactor.Redact`](quickstarts/Samples/PdfRedactor.Redact.cs) | Permanently remove a name, email addresses, phone numbers and IBANs from a PDF |
 | [`PdfTagger.AutoTag`](quickstarts/Samples/PdfTagger.AutoTag.cs) | Tag a PDF without tags for accessibility, save it as PDF/UA-1 and print what was tagged |
 | [`TaggedPdfToMarkdown`](quickstarts/Samples/TaggedPdfToMarkdown.cs) | Tagged PDF to Markdown using the structure of the document; the sample report is tagged first |
+
+## Java, Python, Node.js, PHP and Go
+
+EvoPdf Next is a .NET library that runs inside a .NET application. Applications written in Java, Python, Node.js, PHP and Go use the same engine through the [EvoPdf Next Self-hosted Service](https://www.evopdf.com/evopdf-next-service), a program that you start on your own machines as a Docker container or installed on Windows, Linux or macOS, and a library for their language. The libraries have the classes of the .NET library, with the same options and the same results.
+
+```bash
+docker run -d --name evopdf -p 127.0.0.1:8440:8440 evopdf/evopdf-next-service:15.1.0
+cd evopdf-next-samples/service-clients/python
+pip install -r requirements.txt
+python quickstart.py
+```
+
+| Language | Library | Requires | Quickstart | Getting started samples |
+|---|---|---|---|---|
+| Java | [`com.evopdf:evopdf-next-client`](https://central.sonatype.com/artifact/com.evopdf/evopdf-next-client) on Maven Central | Java 8 or later | [`service-clients/java`](service-clients/java) | [`getting-started-in-java`](docs-samples/getting-started-in-java) |
+| Python | [`evopdf-next-client`](https://pypi.org/project/evopdf-next-client/) on PyPI | Python 3.8 or later | [`service-clients/python`](service-clients/python) | [`getting-started-in-python`](docs-samples/getting-started-in-python) |
+| Node.js | [`@evopdf/next-client`](https://www.npmjs.com/package/@evopdf/next-client) on npm | Node.js 18 or later | [`service-clients/nodejs`](service-clients/nodejs) | [`getting-started-in-nodejs`](docs-samples/getting-started-in-nodejs) |
+| PHP | [`evopdf/next-client`](https://packagist.org/packages/evopdf/next-client) on Packagist | PHP 8.1 or later | [`service-clients/php`](service-clients/php) | [`getting-started-in-php`](docs-samples/getting-started-in-php) |
+| Go | [`github.com/evopdf/evopdf-next-client-go/v15`](https://github.com/EvoPdf/evopdf-next-client-go), a Go module | Go 1.24 or later | [`service-clients/go`](service-clients/go) | [`getting-started-in-go`](docs-samples/getting-started-in-go) |
+| .NET client | [`EvoPdf.Next.Client`](https://www.nuget.org/packages/EvoPdf.Next.Client) on NuGet | .NET Standard 2.0 | [`service-clients/dotnet-client`](service-clients/dotnet-client) | [`evopdf-next-client-for-dotnet`](docs-samples/evopdf-next-client-for-dotnet) |
+
+A .NET application on Windows, Linux or macOS references the EvoPdf Next library itself and needs no service. The .NET client has the same classes in the `EvoPdf.Next.Client` namespace and is for the .NET applications that run where the library is not available, such as a container based on Alpine Linux.
+
+The C# samples of this repository are written in another language by applying a few naming rules: [`service-clients/README.md`](service-clients/README.md) has the rules and [`use-the-code-samples-in-other-languages`](docs-samples/use-the-code-samples-in-other-languages) has one sample written in all the languages. The samples of the service are in [`run-the-service-with-docker`](docs-samples/run-the-service-with-docker), [`install-the-service-on-windows`](docs-samples/install-the-service-on-windows), [`install-the-service-on-linux`](docs-samples/install-the-service-on-linux), [`install-the-service-on-macos`](docs-samples/install-the-service-on-macos) and [`service-settings`](docs-samples/service-settings).
 
 ## Running the demo applications
 
@@ -177,6 +202,7 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Create PDF/UA and PDF/A Compliant Documents](docs-samples/create-pdfua-and-pdfa-documents) | 1 |
 | [Create PDF/UA and PDF/A Documents](docs-samples/create-pdf-documents-with-standards) | 2 |
 | [Digitally Sign Existing PDF](docs-samples/digitally-sign-existing-pdf) | 3 |
+| [EvoPdf Next Client for .NET](docs-samples/evopdf-next-client-for-dotnet) | 2 |
 | [EvoPdf Next for .NET Overview](docs-samples/evopdf-next-overview) | 3 |
 | [EvoPdf Next for .NET Overview](docs-samples/evopdf-next-user-guide) | 3 |
 | [Extract Images from PDF](docs-samples/extract-images-from-pdf) | 24 |
@@ -184,12 +210,20 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Getting Started with EvoPdf Next for .NET on Linux](docs-samples/getting-started-on-linux) | 9 |
 | [Getting Started with EvoPdf Next for .NET on macOS](docs-samples/getting-started-on-macos) | 5 |
 | [Getting Started with EvoPdf Next for .NET on Windows](docs-samples/getting-started-on-windows) | 5 |
+| [Getting Started with EvoPdf Next in Go](docs-samples/getting-started-in-go) | 12 |
+| [Getting Started with EvoPdf Next in Java](docs-samples/getting-started-in-java) | 12 |
+| [Getting Started with EvoPdf Next in Node.js](docs-samples/getting-started-in-nodejs) | 11 |
+| [Getting Started with EvoPdf Next in PHP](docs-samples/getting-started-in-php) | 11 |
+| [Getting Started with EvoPdf Next in Python](docs-samples/getting-started-in-python) | 11 |
 | [HTML to Image Converter Overview](docs-samples/html-to-image-converter-overview) | 1 |
 | [HTML To PDF Converter Options](docs-samples/html-to-pdf-converter-options) | 2 |
 | [HTML to PDF Converter Overview](docs-samples/html-to-pdf-converter-overview) | 1 |
 | [HTML to PDF Page Setup and Scaling](docs-samples/html-to-pdf-page-setup-and-scaling) | 15 |
 | [HTML to PDF Rendering Modes and the Persistent Rendering Engine](docs-samples/html-to-pdf-rendering-modes) | 3 |
 | [Insert Page Breaks in PDF Using CSS in HTML](docs-samples/insert-page-breaks-in-pdf-using-css) | 2 |
+| [Install the EvoPdf Next Self-hosted Service on Linux](docs-samples/install-the-service-on-linux) | 7 |
+| [Install the EvoPdf Next Self-hosted Service on macOS](docs-samples/install-the-service-on-macos) | 7 |
+| [Install the EvoPdf Next Self-hosted Service on Windows](docs-samples/install-the-service-on-windows) | 8 |
 | [Licensing for EvoPdf Next](docs-samples/licensing-for-evopdf-next) | 1 |
 | [Merge PDF Documents](docs-samples/merge-pdf-documents) | 4 |
 | [Migrate HTML to PDF Page Setup and Headers from EvoPdf Classic](docs-samples/migrate-html-to-pdf-from-classic) | 15 |
@@ -200,6 +234,7 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Repeat HTML Table Header and Footer in PDF Pages](docs-samples/repeat-html-table-header-and-footer-in-pdf) | 2 |
 | [Retrieve HTML Element Positions in PDF](docs-samples/retrieve-html-element-positions-in-pdf) | 2 |
 | [Retrieve HTML to PDF Conversion Information](docs-samples/retrieve-html-to-pdf-conversion-information) | 2 |
+| [Run the EvoPdf Next Self-hosted Service with Docker](docs-samples/run-the-service-with-docker) | 4 |
 | [Search for Text in PDF](docs-samples/search-for-text-in-pdf) | 18 |
 | [Select Conversion Triggering Mode](docs-samples/select-conversion-triggering-mode) | 6 |
 | [Select HTML Elements to Convert to Image](docs-samples/select-html-elements-to-convert-to-image) | 1 |
@@ -209,7 +244,9 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Select Media Type for Screen or Print](docs-samples/select-media-type-for-screen-or-print) | 2 |
 | [Set PDF Viewer Preferences for the Generated PDF Document](docs-samples/set-pdf-viewer-preferences) | 3 |
 | [Set Permissions and Password of the Generated PDF Document](docs-samples/set-pdf-permissions-and-password) | 2 |
+| [Settings of the EvoPdf Next Self-hosted Service](docs-samples/service-settings) | 4 |
 | [Split PDF Documents](docs-samples/split-pdf-documents) | 3 |
+| [Use the Code Samples of the Documentation in Java, Python, Node.js, PHP and Go](docs-samples/use-the-code-samples-in-other-languages) | 6 |
 | [Using EvoPdf Next for .NET in Amazon ECS on AWS Fargate](docs-samples/publish-to-amazon-ecs) | 9 |
 | [Using EvoPdf Next for .NET in AWS Elastic Beanstalk on Linux](docs-samples/publish-to-aws-elastic-beanstalk-linux) | 4 |
 | [Using EvoPdf Next for .NET in AWS Elastic Beanstalk on Windows](docs-samples/publish-to-aws-elastic-beanstalk-windows) | 2 |
@@ -224,7 +261,8 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 - [EvoPdf Next documentation](https://www.evopdf.com/help/evopdf-next-dotnet/), [All components](https://www.evopdf.com/evopdf-next-dotnet), [NuGet packages](https://www.nuget.org/profiles/EvoPdf)
 - [Download the full demo package](https://www.evopdf.com/download) (Windows, Linux and macOS variants, .NET 8 and .NET 10), [the Classic demo on the Next engine](https://www.evopdf.com/downloaded?prodCode=evoPdfClassicOnNext)
 - [Classic to Next migration guide](https://www.evopdf.com/evopdf-classic-to-next-migration)
+- [EvoPdf Next Self-hosted Service](https://www.evopdf.com/evopdf-next-service) and the libraries for [Java](https://www.evopdf.com/evopdf-next-client-java), [Python](https://www.evopdf.com/evopdf-next-client-python), [Node.js](https://www.evopdf.com/evopdf-next-client-node), [PHP](https://www.evopdf.com/evopdf-next-client-php) and [Go](https://www.evopdf.com/evopdf-next-client-go), the [.NET client](https://www.evopdf.com/evopdf-next-client-dotnet)
 - [Pricing & licensing](https://www.evopdf.com/buy), [Support](https://www.evopdf.com/support)
 
 ## License
-The samples are MIT licensed. EvoPdf Next is commercial software with a free, time-unlimited evaluation. The demo applications contain public evaluation keys intended only to run the demos without watermarks.
+The samples are MIT licensed. EvoPdf Next, with its Self-hosted Service and its libraries for other languages, is commercial software with a free, time-unlimited evaluation. The demo applications contain public evaluation keys intended only to run the demos without watermarks.

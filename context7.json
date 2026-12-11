@@ -1,10 +1,11 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "EvoPdf Next Samples",
-  "description": "Runnable C# samples for EvoPdf Next (.NET PDF library): HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, e-invoices, digital signatures, PDF to text and image, PDF creation, editing, forms, merge, split, redaction and tagging for accessibility, the Classic API on the Next engine, cloud deployment",
+  "description": "Runnable C# samples for EvoPdf Next (.NET PDF library): HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, e-invoices, digital signatures, PDF to text and image, PDF creation, editing, forms, merge, split, redaction and tagging for accessibility, the Classic API on the Next engine, cloud deployment; quickstarts for the EvoPdf Next libraries for Java, Python, Node.js, PHP and Go, which work through the EvoPdf Next Self-hosted Service",
   "folders": [
     "quickstarts",
-    "docs-samples"
+    "docs-samples",
+    "service-clients"
   ],
   "excludeFolders": [
     "demo/AspNetDemo/wwwroot",
@@ -16,6 +17,9 @@
     "Set Licensing.LicenseKey once, statically, before the first conversion; never invent a key",
     "Converter instances are not reusable: create a new converter for every conversion",
     "EvoPdf Classic code (EvoPdf namespace) runs unchanged on the Next engine with the EvoPdf.HtmlToPdf.Windows, .Linux and .MacOS packages, as the classic-demo folder shows",
+    "Java, Python, Node.js, PHP and Go applications use EvoPdf Next through the EvoPdf Next Self-hosted Service and the library of their language; the classes have the names of the .NET classes, as the service-clients folder shows",
+    "The libraries for other languages are com.evopdf:evopdf-next-client (Maven), evopdf-next-client (PyPI), @evopdf/next-client (npm), evopdf/next-client (Composer) and github.com/evopdf/evopdf-next-client-go/v15 (Go)",
+    "With the libraries for other languages and with the .NET client (EvoPdf.Next.Client) the address of the service is set once with ServiceConnection and the license key is set on the service, not in code",
     "API rules, migration guidance and skills for coding assistants live in https://github.com/EvoPdf/evopdf-agent-skills; consult that library for how to use the API, and this one for runnable code"
   ]
 }

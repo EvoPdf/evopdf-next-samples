@@ -1,0 +1,8 @@
+{
+  "name": "evopdf-next-client-quickstart",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@evopdf/next-client": "^15.1.0"
+  }
+}

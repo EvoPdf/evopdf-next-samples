@@ -1,0 +1,10 @@
+services:
+  evopdf:
+    image: evopdf/evopdf-next-service:15.1.0
+    environment:
+      EVOPDF_LICENSE_KEY: your-license-key
+
+  app:
+    build: .
+    depends_on:
+      - evopdf

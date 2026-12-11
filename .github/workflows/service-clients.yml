@@ -1,0 +1,79 @@
+name: service-clients
+on:
+  push:
+    paths:
+      - "service-clients/**"
+      - ".github/workflows/service-clients.yml"
+  pull_request:
+    paths:
+      - "service-clients/**"
+      - ".github/workflows/service-clients.yml"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    services:
+      evopdf:
+        image: evopdf/evopdf-next-service:15.1.0
+        ports:
+          - 8440:8440
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: service-clients/go/go.mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Wait for the service
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8440/health/ready > /dev/null; then
+              curl -fsS http://127.0.0.1:8440/version; echo; exit 0
+            fi
+            sleep 2
+          done
+          echo "The service did not start"; exit 1
+      - name: Python
+        working-directory: service-clients/python
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+          .venv/bin/python quickstart.py
+      - name: Node.js
+        working-directory: service-clients/nodejs
+        run: |
+          npm install --no-audit --no-fund
+          node quickstart.mjs
+      - name: PHP
+        working-directory: service-clients/php
+        run: |
+          composer install --no-interaction --no-progress
+          php quickstart.php
+      - name: Go
+        working-directory: service-clients/go
+        run: go run .
+      - name: Java
+        working-directory: service-clients/java
+        run: mvn -B -q
+      - name: .NET client
+        working-directory: service-clients/dotnet-client
+        run: dotnet run
+      - name: Check the files of every program
+        run: |
+          for d in python nodejs php go java dotnet-client; do
+            for f in page.pdf protected.pdf contract.pdf page.png created.pdf page-reviewed.pdf merged.pdf redacted.pdf created-tagged.pdf images/page1.png; do
+              test -s "service-clients/$d/output/$f" || { echo "missing: service-clients/$d/output/$f"; exit 1; }
+            done
+          done
+          echo "all the files are there"

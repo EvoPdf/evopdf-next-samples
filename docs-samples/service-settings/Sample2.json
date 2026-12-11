@@ -1,0 +1,5 @@
+{
+  "Network": { "Host": "0.0.0.0", "Port": 8440 },
+  "Auth": { "ApiKeys": "your-api-key" },
+  "Conversion": { "AllowLocalhostAccess": true }
+}
