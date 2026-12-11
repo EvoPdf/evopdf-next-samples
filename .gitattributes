@@ -1,0 +1,4 @@
+# Sample documents and page markup stay out of the language statistics
+*.rtf -linguist-detectable
+*.html -linguist-detectable
+*.cshtml -linguist-detectable
