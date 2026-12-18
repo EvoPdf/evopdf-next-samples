@@ -7,5 +7,6 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/add-html-to-ex
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.cs` | Render HTML Content in an Edited Document | 17 |
-| `Sample2.cs` | Set the Converter and Retrieve the Positions of the HTML Elements | 10 |
-| `Sample3.cs` | Code Sample - Add HTML to Existing PDF | 259 |
+| `Sample2.cs` | Lay Out the HTML at the Width of the Element | 8 |
+| `Sample3.cs` | Set the Converter and Retrieve the Positions of the HTML Elements | 10 |
+| `Sample4.cs` | Code Sample - Add HTML to Existing PDF | 259 |

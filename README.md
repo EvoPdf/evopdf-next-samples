@@ -20,13 +20,13 @@
 
 | Folder | What it is | How to use it |
 |---|---|---|
-| [`quickstarts/`](quickstarts) | 34 minimal samples, one feature each, shared by one .NET 10 console project per platform | `dotnet run --project Quickstarts_<Platform>.csproj -- <SampleName>`: the fastest way to see a feature work |
-| [`docs-samples/`](docs-samples) | The 734 code samples of 131 documentation topics, verbatim, each file in its own language (C#, Java, Python, JavaScript, PHP, Go, shell, PowerShell, Dockerfile, HTML, XML, YAML, JSON) and linked to its topic | Copy into your project; read the topic for the explanation |
+| [`quickstarts/`](quickstarts) | 39 minimal samples, one feature each, shared by one .NET 10 console project per platform | `dotnet run --project Quickstarts_<Platform>.csproj -- <SampleName>`: the fastest way to see a feature work |
+| [`docs-samples/`](docs-samples) | The 786 code samples of 139 documentation topics, verbatim, each file in its own language (C#, Java, Python, JavaScript, PHP, Go, shell, PowerShell, Dockerfile, HTML, XML, YAML, JSON) and linked to its topic | Copy into your project; read the topic for the explanation |
 | [`demo/`](demo) | The demo applications from the official download package: the ASP.NET Core demo that runs at [evopdf.com](https://www.evopdf.com/evopdf-next-aspnet-demo/) with the source of every demo page, plus the console demo; one source tree each, a project per platform | open the platform solution and run |
 | [`classic-demo/`](classic-demo) | The Classic demo application on the Next engine: the ASP.NET Core demo of EvoPdf Classic (`EvoPdf` namespace) on the `EvoPdf.HtmlToPdf.<Platform>` packages, the Classic API rendered by the Chromium engine of EvoPdf Next; a project per platform | open the platform solution and run; see [`classic-demo/README.md`](classic-demo/README.md) |
-| [`service-clients/`](service-clients) | One program in each of the other languages: Java, Python, Node.js, PHP and Go, plus the .NET client. Each one runs the main operations one after another: HTML, Word and Markdown to PDF, HTML to Markdown and to image, creating, editing, merging, splitting, redacting and tagging PDF documents. They use EvoPdf Next through the EvoPdf Next Self-hosted Service, which you run on your own machines | start the service, then run the sample of your language; see [`service-clients/README.md`](service-clients/README.md) |
+| [`service-clients/`](service-clients) | One program in each of the other languages: Java, Python, Node.js, PHP and Go, plus the .NET client. Each one runs the main operations one after another: HTML, Word and Markdown to PDF, HTML to Markdown and to image, creating, editing, merging, splitting, redacting and tagging PDF documents, reducing their file size and converting them to PDF/A. They use EvoPdf Next through the EvoPdf Next Self-hosted Service, which you run on your own machines | start the service, then run the sample of your language; see [`service-clients/README.md`](service-clients/README.md) |
 
-The C# samples use the current API (`EvoPdf.Next` namespace, version 15.1) and read the license key from the `EVOPDF_LICENSE_KEY` environment variable; without it they run in demo mode (watermarked output). The samples in the other languages take the license key from the service they connect to.
+The C# samples use the current API (`EvoPdf.Next` namespace, version 15.4) and read the license key from the `EVOPDF_LICENSE_KEY` environment variable; without it they run in demo mode (watermarked output). The samples in the other languages take the license key from the service they connect to.
 
 ## Quickstarts
 
@@ -76,13 +76,18 @@ Every sample runs without arguments: the input documents (`Files/`: the Word, Ex
 | [`PdfRedactor.Redact`](quickstarts/Samples/PdfRedactor.Redact.cs) | Permanently remove a name, email addresses, phone numbers and IBANs from a PDF |
 | [`PdfTagger.AutoTag`](quickstarts/Samples/PdfTagger.AutoTag.cs) | Tag a PDF without tags for accessibility, save it as PDF/UA-1 and print what was tagged |
 | [`TaggedPdfToMarkdown`](quickstarts/Samples/TaggedPdfToMarkdown.cs) | Tagged PDF to Markdown using the structure of the document; the sample report is tagged first |
+| [`PdfOptimizer`](quickstarts/Samples/PdfOptimizer.cs) | Make a PDF smaller and print the size before and after |
+| [`PdfStandardConverter`](quickstarts/Samples/PdfStandardConverter.cs) | Convert an existing PDF to PDF/A-2b and print the issues that remain |
+| [`PdfEditor.ReadDetails`](quickstarts/Samples/PdfEditor.ReadDetails.cs) | List the signatures, the attached files and the annotations of a PDF |
+| [`PdfRedactor.TextLines`](quickstarts/Samples/PdfRedactor.TextLines.cs) | Print the text lines of a page with their positions |
+| [`PdfProcessor.Printers`](quickstarts/Samples/PdfProcessor.Printers.cs) | List the printers of the system and what the default printer can do, without printing |
 
 ## Java, Python, Node.js, PHP and Go
 
 EvoPdf Next is a .NET library that runs inside a .NET application. Applications written in Java, Python, Node.js, PHP and Go use the same engine through the [EvoPdf Next Self-hosted Service](https://www.evopdf.com/evopdf-next-service), a program that you start on your own machines as a Docker container or installed on Windows, Linux or macOS, and a library for their language. The libraries have the classes of the .NET library, with the same options and the same results.
 
 ```bash
-docker run -d --name evopdf -p 127.0.0.1:8440:8440 evopdf/evopdf-next-service:15.1.0
+docker run -d --name evopdf -p 127.0.0.1:8440:8440 evopdf/evopdf-next-service:15.4.1
 cd evopdf-next-samples/service-clients/python
 pip install -r requirements.txt
 python quickstart.py
@@ -138,7 +143,7 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Add HTML in Header and Footer with Page Numbers](docs-samples/html-header-and-footer-with-page-numbers) | 5 |
 | [Add HTML Stamp with Page Numbering to Existing PDF](docs-samples/add-html-stamp-to-existing-pdf) | 8 |
 | [Add HTML Stamp with Page Numbering to Generated PDF](docs-samples/add-html-stamp-to-generated-pdf) | 4 |
-| [Add HTML to Existing PDF](docs-samples/add-html-to-existing-pdf) | 3 |
+| [Add HTML to Existing PDF](docs-samples/add-html-to-existing-pdf) | 4 |
 | [Add HTTP Headers to HTML Page Request](docs-samples/add-http-headers-to-html-page-request) | 1 |
 | [Add Images to Existing PDF](docs-samples/add-images-to-existing-pdf) | 1 |
 | [Add Link Annotations to Existing PDF](docs-samples/add-link-annotations-to-existing-pdf) | 2 |
@@ -161,6 +166,7 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Convert a HTML Page to PDF in Same Session](docs-samples/convert-html-page-to-pdf-in-same-session) | 2 |
 | [Convert Excel XLSX to Markdown](docs-samples/convert-excel-xlsx-to-markdown) | 9 |
 | [Convert Excel XLSX to PDF](docs-samples/convert-excel-xlsx-to-pdf) | 26 |
+| [Convert Existing PDF to PDF/A](docs-samples/convert-existing-pdf-to-pdfa) | 4 |
 | [Convert HTML Pages with Authentication](docs-samples/convert-html-pages-with-authentication) | 2 |
 | [Convert HTML through a Proxy Server](docs-samples/convert-html-through-proxy-server) | 1 |
 | [Convert HTML to Markdown](docs-samples/convert-html-to-markdown) | 8 |
@@ -185,36 +191,37 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Convert Word to PDF with Outline, Open Action and Attachments](docs-samples/convert-word-to-pdf-with-outline-open-action-and-attachments) | 5 |
 | [Create Electronic Invoices from Word](docs-samples/create-electronic-invoices-from-word) | 1 |
 | [Create Factur-X, ZUGFeRD and XRechnung Electronic Invoices](docs-samples/create-electronic-invoice-pdf) | 1 |
-| [Create PDF Documents](docs-samples/create-pdf-documents) | 11 |
+| [Create PDF Documents](docs-samples/create-pdf-documents) | 12 |
 | [Create PDF Documents with File Attachments](docs-samples/create-pdf-documents-with-file-attachments) | 4 |
 | [Create PDF Documents with Gradient Fills](docs-samples/create-pdf-documents-with-gradient-fills) | 3 |
 | [Create PDF Documents with HTML as Image](docs-samples/create-pdf-documents-with-html-as-image) | 4 |
-| [Create PDF Documents with HTML Content](docs-samples/create-pdf-documents-with-html-content) | 5 |
+| [Create PDF Documents with HTML Content](docs-samples/create-pdf-documents-with-html-content) | 6 |
 | [Create PDF Documents with Images](docs-samples/create-pdf-documents-with-images) | 5 |
 | [Create PDF Documents with Link Annotations](docs-samples/create-pdf-documents-with-link-annotations) | 3 |
 | [Create PDF Documents with Pages of Other PDF Documents](docs-samples/create-pdf-documents-with-pdf-pages) | 2 |
 | [Create PDF Documents with Polylines, Polygons and Paths](docs-samples/create-pdf-documents-with-paths-and-polygons) | 2 |
 | [Create PDF Documents with Shapes](docs-samples/create-pdf-documents-with-shapes) | 2 |
-| [Create PDF Documents with Text](docs-samples/create-pdf-documents-with-text) | 10 |
+| [Create PDF Documents with Text](docs-samples/create-pdf-documents-with-text) | 12 |
 | [Create PDF Documents with Text Annotations](docs-samples/create-pdf-documents-with-text-annotations) | 3 |
 | [Create PDF Forms from Code](docs-samples/create-pdf-forms-from-code) | 3 |
 | [Create PDF Forms from HTML Forms](docs-samples/create-pdf-forms-from-html-forms) | 2 |
 | [Create PDF/UA and PDF/A Compliant Documents](docs-samples/create-pdfua-and-pdfa-documents) | 1 |
 | [Create PDF/UA and PDF/A Documents](docs-samples/create-pdf-documents-with-standards) | 2 |
 | [Digitally Sign Existing PDF](docs-samples/digitally-sign-existing-pdf) | 3 |
-| [EvoPdf Next Client for .NET](docs-samples/evopdf-next-client-for-dotnet) | 2 |
+| [EvoPdf Next Client for .NET](docs-samples/evopdf-next-client-for-dotnet) | 3 |
 | [EvoPdf Next for .NET Overview](docs-samples/evopdf-next-overview) | 3 |
 | [EvoPdf Next for .NET Overview](docs-samples/evopdf-next-user-guide) | 3 |
 | [Extract Images from PDF](docs-samples/extract-images-from-pdf) | 24 |
 | [Fill, Flatten and Edit PDF Forms](docs-samples/fill-flatten-and-edit-pdf-forms) | 4 |
+| [Get the Text Lines and Words of PDF with Their Positions](docs-samples/get-pdf-text-lines-and-words) | 3 |
 | [Getting Started with EvoPdf Next for .NET on Linux](docs-samples/getting-started-on-linux) | 9 |
 | [Getting Started with EvoPdf Next for .NET on macOS](docs-samples/getting-started-on-macos) | 5 |
 | [Getting Started with EvoPdf Next for .NET on Windows](docs-samples/getting-started-on-windows) | 5 |
-| [Getting Started with EvoPdf Next in Go](docs-samples/getting-started-in-go) | 12 |
-| [Getting Started with EvoPdf Next in Java](docs-samples/getting-started-in-java) | 12 |
-| [Getting Started with EvoPdf Next in Node.js](docs-samples/getting-started-in-nodejs) | 11 |
-| [Getting Started with EvoPdf Next in PHP](docs-samples/getting-started-in-php) | 11 |
-| [Getting Started with EvoPdf Next in Python](docs-samples/getting-started-in-python) | 11 |
+| [Getting Started with EvoPdf Next in Go](docs-samples/getting-started-in-go) | 14 |
+| [Getting Started with EvoPdf Next in Java](docs-samples/getting-started-in-java) | 14 |
+| [Getting Started with EvoPdf Next in Node.js](docs-samples/getting-started-in-nodejs) | 13 |
+| [Getting Started with EvoPdf Next in PHP](docs-samples/getting-started-in-php) | 13 |
+| [Getting Started with EvoPdf Next in Python](docs-samples/getting-started-in-python) | 13 |
 | [HTML to Image Converter Overview](docs-samples/html-to-image-converter-overview) | 1 |
 | [HTML To PDF Converter Options](docs-samples/html-to-pdf-converter-options) | 2 |
 | [HTML to PDF Converter Overview](docs-samples/html-to-pdf-converter-overview) | 1 |
@@ -225,17 +232,22 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Install the EvoPdf Next Self-hosted Service on macOS](docs-samples/install-the-service-on-macos) | 7 |
 | [Install the EvoPdf Next Self-hosted Service on Windows](docs-samples/install-the-service-on-windows) | 8 |
 | [Licensing for EvoPdf Next](docs-samples/licensing-for-evopdf-next) | 1 |
-| [Merge PDF Documents](docs-samples/merge-pdf-documents) | 4 |
+| [List, Extract and Remove Attached Files of Existing PDF](docs-samples/list-extract-and-remove-embedded-files) | 4 |
+| [Merge PDF Documents](docs-samples/merge-pdf-documents) | 5 |
 | [Migrate HTML to PDF Page Setup and Headers from EvoPdf Classic](docs-samples/migrate-html-to-pdf-from-classic) | 15 |
+| [Print PDF Documents](docs-samples/print-pdf-documents) | 9 |
 | [Publish EvoPdf Next ASP.NET Demo to Docker on Linux](docs-samples/publish-to-docker-on-linux) | 14 |
 | [Publish EvoPdf Next ASP.NET Demo to Docker on Windows](docs-samples/publish-to-docker-on-windows) | 9 |
+| [Read the Digital Signatures of Existing PDF](docs-samples/read-pdf-signature-details) | 2 |
+| [Read, Update and Remove Annotations of Existing PDF](docs-samples/read-update-and-remove-pdf-annotations) | 4 |
 | [Redact Areas and Pages of PDF](docs-samples/redact-areas-and-pages-in-pdf) | 3 |
-| [Redact Text and Personal Data in PDF](docs-samples/redact-text-and-personal-data-in-pdf) | 4 |
+| [Redact Text and Personal Data in PDF](docs-samples/redact-text-and-personal-data-in-pdf) | 5 |
+| [Reduce the File Size of Existing PDF](docs-samples/reduce-pdf-file-size) | 4 |
 | [Repeat HTML Table Header and Footer in PDF Pages](docs-samples/repeat-html-table-header-and-footer-in-pdf) | 2 |
 | [Retrieve HTML Element Positions in PDF](docs-samples/retrieve-html-element-positions-in-pdf) | 2 |
 | [Retrieve HTML to PDF Conversion Information](docs-samples/retrieve-html-to-pdf-conversion-information) | 2 |
 | [Run the EvoPdf Next Self-hosted Service with Docker](docs-samples/run-the-service-with-docker) | 4 |
-| [Search for Text in PDF](docs-samples/search-for-text-in-pdf) | 18 |
+| [Search for Text in PDF](docs-samples/search-for-text-in-pdf) | 19 |
 | [Select Conversion Triggering Mode](docs-samples/select-conversion-triggering-mode) | 6 |
 | [Select HTML Elements to Convert to Image](docs-samples/select-html-elements-to-convert-to-image) | 1 |
 | [Select HTML Elements to Convert to PDF](docs-samples/select-html-elements-to-convert-to-pdf) | 1 |
@@ -244,8 +256,9 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Select Media Type for Screen or Print](docs-samples/select-media-type-for-screen-or-print) | 2 |
 | [Set PDF Viewer Preferences for the Generated PDF Document](docs-samples/set-pdf-viewer-preferences) | 3 |
 | [Set Permissions and Password of the Generated PDF Document](docs-samples/set-pdf-permissions-and-password) | 2 |
+| [Set the Page Boxes of Existing PDF](docs-samples/set-pdf-page-boxes) | 2 |
 | [Settings of the EvoPdf Next Self-hosted Service](docs-samples/service-settings) | 4 |
-| [Split PDF Documents](docs-samples/split-pdf-documents) | 3 |
+| [Split PDF Documents](docs-samples/split-pdf-documents) | 4 |
 | [Use the Code Samples of the Documentation in Java, Python, Node.js, PHP and Go](docs-samples/use-the-code-samples-in-other-languages) | 6 |
 | [Using EvoPdf Next for .NET in Amazon ECS on AWS Fargate](docs-samples/publish-to-amazon-ecs) | 9 |
 | [Using EvoPdf Next for .NET in AWS Elastic Beanstalk on Linux](docs-samples/publish-to-aws-elastic-beanstalk-linux) | 4 |

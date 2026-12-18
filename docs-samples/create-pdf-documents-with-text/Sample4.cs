@@ -1,7 +1,5 @@
-PdfTextElement highlighted = new PdfTextElement(text, bodyFont)
+PdfTextElement pdfText = new PdfTextElement("The text element string", fontCourier)
 {
-    X = 0, Y = crtYPos, Width = pdfDocument.ContentWidth,
-    BackgroundColor = PdfColor.Yellow,
-    BackgroundOpacity = 0.4f
+    X = crtXPos,
+    Y = crtYPos
 };
-pdfDocument.AddText(highlighted);

@@ -197,6 +197,23 @@ func run(address string) error {
 	}
 	fmt.Println("Tagged PDF: output/created-tagged.pdf")
 
+	// reduce the size of a PDF
+	optimizer := evopdfnext.NewPdfOptimizer()
+	if err := optimizer.OptimizeFileToFile("output/merged.pdf", "output/merged-small.pdf", ""); err != nil {
+		return err
+	}
+	saved := optimizer.Result().OriginalSize - optimizer.Result().OptimizedSize
+	fmt.Println("Smaller PDF: output/merged-small.pdf; bytes saved:", saved)
+
+	// convert a PDF to PDF/A
+	archiver := evopdfnext.NewPdfStandardConverter()
+	archiver.PdfStandard = evopdfnext.PdfStandardPdfA2b
+	if err := archiver.ConvertFileToFile("output/created.pdf", "output/created-archive.pdf", ""); err != nil {
+		return err
+	}
+	issues := archiver.Result().RemainingIssues
+	fmt.Println("PDF/A: output/created-archive.pdf; issues left:", len(issues))
+
 	// cancellation and deadlines
 	// the conversion ends when the context is cancelled or its deadline is reached
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)

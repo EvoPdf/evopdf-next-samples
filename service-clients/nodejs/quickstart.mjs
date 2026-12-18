@@ -7,9 +7,9 @@ import { mkdir, readFile } from "node:fs/promises";
 import {
     EvoPdfNextClientError, EvoPdfNextSourcePdfError, HtmlToImageConverter,
     HtmlToMarkdownConverter, HtmlToPdfConverter, MarkdownToPdfConverter, PdfDocument,
-    PdfEditor, PdfFontManager, PdfMerge, PdfPageSize, PdfRedactor, PdfSplit, PdfTagger,
-    PdfToImageConverter, PdfToMarkdownConverter, PdfToTextConverter, ServiceConnection,
-    WordToPdfConverter,
+    PdfEditor, PdfFontManager, PdfMerge, PdfOptimizer, PdfPageSize, PdfRedactor, PdfSplit,
+    PdfStandardConverter, PdfTagger, PdfToImageConverter, PdfToMarkdownConverter,
+    PdfToTextConverter, ServiceConnection, WordToPdfConverter,
 } from "@evopdf/next-client";
 
 // the address of your EvoPdf Next Self-hosted Service
@@ -109,6 +109,18 @@ tagger.language = "en-US";
 await tagger.autoTag();
 await tagger.saveToFile("output/created-tagged.pdf");
 console.log("Tagged PDF: output/created-tagged.pdf");
+
+// reduce the size of a PDF
+const optimizer = new PdfOptimizer();
+await optimizer.optimizeToFile("output/merged.pdf", "output/merged-small.pdf");
+const saved = (optimizer.result?.originalSize ?? 0) - (optimizer.result?.optimizedSize ?? 0);
+console.log("Smaller PDF: output/merged-small.pdf; bytes saved:", saved);
+
+// convert a PDF to PDF/A
+const archiver = new PdfStandardConverter({ pdfStandard: "PdfA2b" });
+await archiver.convertToFile("output/created.pdf", "output/created-archive.pdf");
+const issues = archiver.result?.remainingIssues ?? [];
+console.log("PDF/A: output/created-archive.pdf; issues left:", issues.length);
 
 // every call to the service returns a promise; two conversions at the same time
 const [firstPdf, secondPdf] = await Promise.all([

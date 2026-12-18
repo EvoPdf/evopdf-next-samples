@@ -1,3 +1,4 @@
-byte[] pdf = Files.readAllBytes(Paths.get("merged.pdf"));
-String text = new PdfToTextConverter().convertToText(pdf);
-String markdown = new PdfToMarkdownConverter().convertToMarkdown(pdf);
+PdfMerge merge = new PdfMerge();
+merge.addPdf("page.pdf");
+merge.addPdf("contract.pdf");
+merge.saveToFile("merged.pdf");

@@ -19,13 +19,15 @@ Each folder here is one program in one language. It runs the main operations of 
 11. convert the pages of a PDF document to images
 12. redact a text in a PDF document
 13. tag a PDF document for accessibility
-14. run conversions asynchronously (in Go with a deadline, in PHP with the timeout of the request)
-15. handle the error of a document that is not a PDF
+14. reduce the file size of a PDF document
+15. convert a PDF document to PDF/A
+16. run conversions asynchronously (in Go with a deadline, in PHP with the timeout of the request)
+17. handle the error of a document that is not a PDF
 
 ## 1. Start the service
 
 ```bash
-docker run -d --name evopdf -p 127.0.0.1:8440:8440 evopdf/evopdf-next-service:15.1.0
+docker run -d --name evopdf -p 127.0.0.1:8440:8440 evopdf/evopdf-next-service:15.4.1
 curl http://127.0.0.1:8440/version
 ```
 

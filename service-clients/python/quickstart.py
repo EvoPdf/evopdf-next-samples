@@ -9,9 +9,10 @@ import sys
 from evopdf_next_client import (
     EvoPdfNextClientError, EvoPdfNextSourcePdfError, HtmlToImageConverter,
     HtmlToMarkdownConverter, HtmlToPdfConverter, ImageType, MarkdownToPdfConverter,
-    PdfDocument, PdfEditor, PdfFontManager, PdfMerge, PdfPageOrientation, PdfPageSize,
-    PdfRedactor, PdfSplit, PdfStandardFont, PdfTagger, PdfTextElement, PdfToImageConverter,
-    PdfToMarkdownConverter, PdfToTextConverter, ServiceConnection, WordToPdfConverter)
+    PdfDocument, PdfEditor, PdfFontManager, PdfMerge, PdfOptimizer, PdfPageOrientation,
+    PdfPageSize, PdfRedactor, PdfSplit, PdfStandard, PdfStandardConverter, PdfStandardFont,
+    PdfTagger, PdfTextElement, PdfToImageConverter, PdfToMarkdownConverter, PdfToTextConverter,
+    ServiceConnection, WordToPdfConverter)
 
 # the address of your EvoPdf Next Self-hosted Service
 address = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8440"
@@ -109,6 +110,19 @@ tagger.language = "en-US"
 tagger.auto_tag()
 tagger.save_to_file("output/created-tagged.pdf")
 print("Tagged PDF: output/created-tagged.pdf")
+
+# reduce the size of a PDF
+optimizer = PdfOptimizer()
+optimizer.optimize_to_file("output/merged.pdf", "output/merged-small.pdf")
+saved = optimizer.result.original_size - optimizer.result.optimized_size
+print("Smaller PDF: output/merged-small.pdf; bytes saved:", saved)
+
+# convert a PDF to PDF/A
+archiver = PdfStandardConverter()
+archiver.pdf_standard = PdfStandard.PdfA2b
+archiver.convert_to_file("output/created.pdf", "output/created-archive.pdf")
+issues = archiver.result.remaining_issues
+print("PDF/A: output/created-archive.pdf; issues left:", len(issues))
 
 # two conversions at the same time, with asyncio
 async def convert_two():

@@ -8,3 +8,4 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/evopdf-next-cl
 | --- | --- | --- |
 | `Sample1.sh` | Use the Client | 1 |
 | `Sample2.cs` | Use the Client | 16 |
+| `Sample3.cs` | Convert a Page That Lives on Your Computer | 2 |

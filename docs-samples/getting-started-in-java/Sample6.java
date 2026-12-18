@@ -1,2 +1,2 @@
-HtmlToMarkdownConverter converter = new HtmlToMarkdownConverter();
-String markdown = converter.convertUrl("https://www.evopdf.com");
+WordToPdfConverter converter = new WordToPdfConverter();
+converter.convertToPdfFile("contract.docx", "contract.pdf");

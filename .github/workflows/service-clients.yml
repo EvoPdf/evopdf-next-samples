@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       evopdf:
-        image: evopdf/evopdf-next-service:15.1.0
+        image: evopdf/evopdf-next-service:15.4.1
         ports:
           - 8440:8440
     steps:
@@ -72,7 +72,7 @@ jobs:
       - name: Check the files of every program
         run: |
           for d in python nodejs php go java dotnet-client; do
-            for f in page.pdf protected.pdf contract.pdf page.png created.pdf page-reviewed.pdf merged.pdf redacted.pdf created-tagged.pdf images/page1.png; do
+            for f in page.pdf protected.pdf contract.pdf page.png created.pdf page-reviewed.pdf merged.pdf redacted.pdf created-tagged.pdf merged-small.pdf created-archive.pdf images/page1.png; do
               test -s "service-clients/$d/output/$f" || { echo "missing: service-clients/$d/output/$f"; exit 1; }
             done
           done

@@ -1,4 +1,4 @@
-const merge = new PdfMerge();
-await merge.addPdf("page.pdf");
-await merge.addPdf("contract.pdf");
-await merge.saveToFile("merged.pdf");
+const document = new PdfDocument();
+const font = PdfFontManager.createStandardFont("Helvetica", 14);
+document.addText({ text: "Created from Node.js", font });
+await document.saveToFile("created.pdf");

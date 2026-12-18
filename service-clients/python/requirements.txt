@@ -1,1 +1,1 @@
-evopdf-next-client>=15.1.0
+evopdf-next-client>=15.4.1

@@ -19,7 +19,7 @@
         <dependency>
             <groupId>com.evopdf</groupId>
             <artifactId>evopdf-next-client</artifactId>
-            <version>15.1.0</version>
+            <version>15.4.1</version>
         </dependency>
     </dependencies>
 

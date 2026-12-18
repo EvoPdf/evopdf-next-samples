@@ -1,3 +1,4 @@
-$pdf = file_get_contents('merged.pdf');
-$text = (new PdfToTextConverter())->convertToText($pdf);
-$markdown = (new PdfToMarkdownConverter())->convertToMarkdown($pdf);
+$merge = new PdfMerge();
+$merge->addPdfFromFile('page.pdf');
+$merge->addPdfFromFile('contract.pdf');
+$merge->saveToFile('merged.pdf');

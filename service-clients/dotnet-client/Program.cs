@@ -109,6 +109,18 @@ using (var tagger = new PdfTagger("output/created.pdf"))
 }
 Console.WriteLine($"Tagged PDF: output/created-tagged.pdf");
 
+// reduce the size of a PDF
+var optimizer = new PdfOptimizer();
+optimizer.OptimizeToFile("output/merged.pdf", "output/merged-small.pdf");
+long saved = optimizer.Result.OriginalSize - optimizer.Result.OptimizedSize;
+Console.WriteLine($"Smaller PDF: output/merged-small.pdf; bytes saved: {saved}");
+
+// convert a PDF to PDF/A
+var archiver = new PdfStandardConverter { PdfStandard = PdfStandard.PdfA2b };
+archiver.ConvertToFile("output/created.pdf", "output/created-archive.pdf");
+var issues = archiver.Result.RemainingIssues;
+Console.WriteLine($"PDF/A: output/created-archive.pdf; issues left: {issues.Length}");
+
 // two conversions at the same time
 Task<byte[]> first = new HtmlToPdfConverter().ConvertHtmlAsync("<h1>First</h1>", null);
 Task<byte[]> second = new HtmlToPdfConverter().ConvertHtmlAsync("<h1>Second</h1>", null);

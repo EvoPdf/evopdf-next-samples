@@ -8,4 +8,5 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/split-pdf-docu
 | --- | --- | --- |
 | `Sample1.cs` | Extract and Remove Pages | 9 |
 | `Sample2.cs` | Split by Page Count and by Page Ranges | 5 |
-| `Sample3.cs` | Code Sample - Split PDF Documents | 212 |
+| `Sample3.cs` | Split by Page Ranges Asynchronously | 1 |
+| `Sample4.cs` | Code Sample - Split PDF Documents | 212 |

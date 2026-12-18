@@ -16,10 +16,13 @@ use EvoPdf\Next\Client\PdfDocument;
 use EvoPdf\Next\Client\PdfEditor;
 use EvoPdf\Next\Client\PdfFontManager;
 use EvoPdf\Next\Client\PdfMerge;
+use EvoPdf\Next\Client\PdfOptimizer;
 use EvoPdf\Next\Client\PdfPageOrientation;
 use EvoPdf\Next\Client\PdfPageSize;
 use EvoPdf\Next\Client\PdfRedactor;
 use EvoPdf\Next\Client\PdfSplit;
+use EvoPdf\Next\Client\PdfStandard;
+use EvoPdf\Next\Client\PdfStandardConverter;
 use EvoPdf\Next\Client\PdfStandardFont;
 use EvoPdf\Next\Client\PdfTagger;
 use EvoPdf\Next\Client\PdfTextElement;
@@ -128,6 +131,19 @@ $tagger->language = 'en-US';
 $tagger->autoTag();
 $tagger->saveToFile('output/created-tagged.pdf');
 echo 'Tagged PDF: output/created-tagged.pdf', "\n";
+
+// reduce the size of a PDF
+$optimizer = new PdfOptimizer();
+$optimizer->optimizeFileToFile('output/merged.pdf', 'output/merged-small.pdf');
+$saved = $optimizer->result->originalSize - $optimizer->result->optimizedSize;
+echo 'Smaller PDF: output/merged-small.pdf; bytes saved:', ' ', $saved, "\n";
+
+// convert a PDF to PDF/A
+$archiver = new PdfStandardConverter();
+$archiver->pdfStandard = PdfStandard::PdfA2b;
+$archiver->convertFileToFile('output/created.pdf', 'output/created-archive.pdf');
+$issues = $archiver->result->remainingIssues;
+echo 'PDF/A: output/created-archive.pdf; issues left:', ' ', count($issues), "\n";
 
 // the timeout of a request and a busy service
 // every method returns when the service has answered; a longer timeout, in seconds,

@@ -1,6 +1,2 @@
-try (PdfDocument document = new PdfDocument()) {
-    PdfFont font = PdfFontManager.createStandardFont(
-        PdfStandardFont.Helvetica, 14);
-    document.addText(new PdfTextElement("Created from Java", font));
-    document.saveToFile("created.pdf");
-}
+HtmlToMarkdownConverter converter = new HtmlToMarkdownConverter();
+String markdown = converter.convertUrl("https://www.evopdf.com");

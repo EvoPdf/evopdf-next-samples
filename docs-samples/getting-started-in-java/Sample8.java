@@ -1,4 +1,6 @@
-PdfMerge merge = new PdfMerge();
-merge.addPdf("page.pdf");
-merge.addPdf("contract.pdf");
-merge.saveToFile("merged.pdf");
+try (PdfDocument document = new PdfDocument()) {
+    PdfFont font = PdfFontManager.createStandardFont(
+        PdfStandardFont.Helvetica, 14);
+    document.addText(new PdfTextElement("Created from Java", font));
+    document.saveToFile("created.pdf");
+}

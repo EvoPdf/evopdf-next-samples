@@ -116,6 +116,19 @@ public class Quickstart {
         }
         System.out.println("Tagged PDF: output/created-tagged.pdf");
 
+        // reduce the size of a PDF
+        PdfOptimizer optimizer = new PdfOptimizer();
+        optimizer.optimizeToFile("output/merged.pdf", "output/merged-small.pdf");
+        long saved = optimizer.getResult().getOriginalSize() - optimizer.getResult().getOptimizedSize();
+        System.out.println("Smaller PDF: output/merged-small.pdf; bytes saved: " + saved);
+
+        // convert a PDF to PDF/A
+        PdfStandardConverter archiver = new PdfStandardConverter();
+        archiver.setPdfStandard(PdfStandard.PdfA2b);
+        archiver.convertToFile("output/created.pdf", "output/created-archive.pdf");
+        String[] issues = archiver.getResult().getRemainingIssues();
+        System.out.println("PDF/A: output/created-archive.pdf; issues left: " + issues.length);
+
         // two conversions at the same time
         CompletableFuture<byte[]> first = new HtmlToPdfConverter().convertHtmlAsync("<h1>First</h1>", null);
         CompletableFuture<byte[]> second = new HtmlToPdfConverter().convertHtmlAsync("<h1>Second</h1>", null);

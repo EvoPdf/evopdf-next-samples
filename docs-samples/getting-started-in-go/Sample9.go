@@ -1,3 +1,4 @@
-pdf, err := os.ReadFile("merged.pdf")
-text, err := evopdfnext.NewPdfToTextConverter().ConvertToText(pdf)
-markdown, err := evopdfnext.NewPdfToMarkdownConverter().ConvertToMarkdown(pdf)
+merge := evopdfnext.NewPdfMerge()
+merge.AddPdfFromFile("page.pdf", "")
+merge.AddPdfFromFile("contract.pdf", "")
+err := merge.SaveToFile("merged.pdf")

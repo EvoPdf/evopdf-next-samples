@@ -1,2 +1,4 @@
-// Save the document to a memory buffer
-byte[] pdfBytes = pdfDocument.Save();
+string outputPath = Path.Combine(outputDir, "GeneratedDocument.pdf");
+
+// Save the document to disk
+pdfDocument.SaveToFile(outputPath);

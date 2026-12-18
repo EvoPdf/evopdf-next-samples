@@ -1,4 +1,2 @@
-const document = new PdfDocument();
-const font = PdfFontManager.createStandardFont("Helvetica", 14);
-document.addText({ text: "Created from Node.js", font });
-await document.saveToFile("created.pdf");
+const converter = new HtmlToMarkdownConverter();
+const markdown = await converter.convertUrl("https://www.evopdf.com");

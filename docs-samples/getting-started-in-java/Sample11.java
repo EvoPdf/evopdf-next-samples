@@ -1,4 +1,3 @@
-HtmlToPdfConverter converter = new HtmlToPdfConverter();
-CompletableFuture<byte[]> future =
-    converter.convertHtmlAsync("<h1>Hello World</h1>", null);
-byte[] pdf = future.get();
+byte[] pdf = Files.readAllBytes(Paths.get("merged.pdf"));
+String text = new PdfToTextConverter().convertToText(pdf);
+String markdown = new PdfToMarkdownConverter().convertToMarkdown(pdf);

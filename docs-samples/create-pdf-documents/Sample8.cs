@@ -1,1 +1,1 @@
-byte[] pdfBytes = await pdfDocument.SaveAsync();
+await pdfDocument.SaveToFileAsync(outputPath);

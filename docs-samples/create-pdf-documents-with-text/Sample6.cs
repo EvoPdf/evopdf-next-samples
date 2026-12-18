@@ -1,22 +1,4 @@
-PdfTextElement pdfText1 = new PdfTextElement(alfabetString, trueTypeFont)
-{
-    X = crtXPos,
-    Y = crtYPos,
-    Alignment = PdfTextAlignment.Left,
-    ContinueOnNextPage = true
-};
+PdfTextRenderInfo textRenderInfo = pdfDocument.AddText(pdfText);
 
-// Draw a blue border around the text rendered on each page
-pdfText1.OnAfterPageRender = info =>
-{
-    var bounds = info.RenderedRectangle.Bounds;
-    PdfRectangleElement border = new PdfRectangleElement(
-        bounds.X, bounds.Y,
-        bounds.Width, bounds.Height + 5)
-    {
-        BorderColor = PdfColor.Blue,
-    };
-    pdfDocument.AddRectangle(border);
-};
-
-pdfDocument.AddText(pdfText1);
+// Use the rendered geometry to position the next element
+crtYPos = (int)textRenderInfo.LastPageRectangle.Bounds.Bottom + ySeparator;

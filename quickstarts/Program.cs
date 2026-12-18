@@ -40,6 +40,11 @@ var samples = new Dictionary<string, Action<string[]>>(StringComparer.OrdinalIgn
     ["TaggedPdfToMarkdown"] = TaggedPdfToMarkdown.Run,
     ["WordToMarkdown"] = WordToMarkdown.Run,
     ["WordToPdf"] = WordToPdf.Run,
+    ["PdfOptimizer"] = PdfOptimizer_Reduce.Run,
+    ["PdfStandardConverter"] = PdfStandardConverter_PdfA.Run,
+    ["PdfEditor.ReadDetails"] = PdfEditor_ReadDetails.Run,
+    ["PdfRedactor.TextLines"] = PdfRedactor_TextLines.Run,
+    ["PdfProcessor.Printers"] = PdfProcessor_Printers.Run,
 };
 
 if (args.Length == 0 || !samples.TryGetValue(args[0], out Action<string[]>? run))

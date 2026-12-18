@@ -9,4 +9,5 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/merge-pdf-docu
 | `Sample1.cs` | Merge Documents and Pages | 12 |
 | `Sample2.cs` | Keep the Fields Separate and Add Bookmarks | 4 |
 | `Sample3.cs` | Set the Open Action and a Footer | 7 |
-| `Sample4.cs` | Code Sample - Merge PDF Documents | 222 |
+| `Sample4.cs` | Keep the Attached Files and the Properties of the First Document | 14 |
+| `Sample5.cs` | Code Sample - Merge PDF Documents | 222 |

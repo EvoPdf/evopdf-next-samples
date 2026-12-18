@@ -1,18 +1,22 @@
-string rtlFontFilePath = Path.Combine(fontsPath, "NotoSansArabic-Regular.ttf");
-
-// Two-step font creation also works for one-off use
-PdfBaseFont rtlBaseFont = PdfFontManager.CreateBaseFont(rtlFontFilePath);
-PdfFont rtlTrueTypeFont = PdfFontManager.CreateFont(
-    rtlBaseFont, 16f,
-    PdfFontStyle.Normal, PdfColor.Black);
-
-string rtlString = System.IO.File.ReadAllText(
-    Path.Combine(textsPath, "RightToLeft.txt"));
-
-PdfTextElement pdfTextRtl = new PdfTextElement(rtlString, rtlTrueTypeFont)
+PdfTextElement pdfText1 = new PdfTextElement(alfabetString, trueTypeFont)
 {
     X = crtXPos,
     Y = crtYPos,
-    Direction = PdfTextDirection.RightToLeft
+    Alignment = PdfTextAlignment.Left,
+    ContinueOnNextPage = true
 };
-pdfDocument.AddText(pdfTextRtl);
+
+// Draw a blue border around the text rendered on each page
+pdfText1.OnAfterPageRender = info =>
+{
+    var bounds = info.RenderedRectangle.Bounds;
+    PdfRectangleElement border = new PdfRectangleElement(
+        bounds.X, bounds.Y,
+        bounds.Width, bounds.Height + 5)
+    {
+        BorderColor = PdfColor.Blue,
+    };
+    pdfDocument.AddRectangle(border);
+};
+
+pdfDocument.AddText(pdfText1);

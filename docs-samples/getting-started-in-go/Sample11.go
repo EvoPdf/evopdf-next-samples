@@ -1,5 +1,3 @@
-ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-defer cancel()
-
-converter := evopdfnext.NewHtmlToPdfConverter()
-pdf, err := converter.ConvertHtmlContext(ctx, "<h1>Hello World</h1>", "")
+pdf, err := os.ReadFile("merged.pdf")
+text, err := evopdfnext.NewPdfToTextConverter().ConvertToText(pdf)
+markdown, err := evopdfnext.NewPdfToMarkdownConverter().ConvertToMarkdown(pdf)

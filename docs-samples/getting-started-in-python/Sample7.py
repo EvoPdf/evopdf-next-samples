@@ -1,4 +1,6 @@
-merge = PdfMerge()
-merge.add_pdf("page.pdf")
-merge.add_pdf("contract.pdf")
-merge.save_to_file("merged.pdf")
+document = PdfDocument()
+font = PdfFontManager.create_standard_font(
+    PdfStandardFont.Helvetica, 14)
+document.add_text(
+    PdfTextElement(text="Created from Python", font=font))
+document.save_to_file("created.pdf")

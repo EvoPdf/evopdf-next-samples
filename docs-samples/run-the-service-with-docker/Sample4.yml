@@ -1,6 +1,6 @@
 services:
   evopdf:
-    image: evopdf/evopdf-next-service:15.1.0
+    image: evopdf/evopdf-next-service:15.4.1
     environment:
       EVOPDF_LICENSE_KEY: your-license-key
 

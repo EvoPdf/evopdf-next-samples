@@ -23,4 +23,5 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/search-for-tex
 | `Sample15.cs` | Asynchronously Search Pages in a PDF from a Stream or File Starting at a Given Page Number | 2 |
 | `Sample16.cs` | Asynchronously Search a Range of Pages in a PDF from a Stream or File | 2 |
 | `Sample17.cs` | Gets the Number of PDF Pages Searched for Text | 1 |
-| `Sample18.cs` | Find Text in PDF in ASP.NET Core | 156 |
+| `Sample18.cs` | Find a Text with the PDF Redactor | 5 |
+| `Sample19.cs` | Find Text in PDF in ASP.NET Core | 156 |

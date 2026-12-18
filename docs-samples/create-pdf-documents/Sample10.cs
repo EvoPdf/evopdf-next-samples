@@ -1,3 +1,2 @@
-PdfDocument pdfDocument = new PdfDocument();
+// Save will dispose the document automatically
 byte[] buffer = pdfDocument.Save();
-pdfDocument.Dispose();

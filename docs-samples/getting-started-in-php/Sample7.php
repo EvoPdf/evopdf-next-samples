@@ -1,4 +1,6 @@
-$merge = new PdfMerge();
-$merge->addPdfFromFile('page.pdf');
-$merge->addPdfFromFile('contract.pdf');
-$merge->saveToFile('merged.pdf');
+$document = new PdfDocument();
+$font = PdfFontManager::createStandardFont(
+    PdfStandardFont::Helvetica, 14);
+$document->addText(
+    new PdfTextElement('Created from PHP', $font));
+$document->saveToFile('created.pdf');
