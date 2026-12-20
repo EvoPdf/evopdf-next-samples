@@ -13,3 +13,53 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/install-the-se
 | `Sample5.sh` | Install a Newer Version | 2 |
 | `Sample6.sh` | Uninstall the Service | 2 |
 | `Sample7.sh` | Several Services on One Machine | 4 |
+
+## Try the Service Without Installing It (Sample1.sh)
+
+```bash
+./manage.sh run
+```
+
+## Install the Service to Start with the System (Sample2.sh)
+
+```bash
+sudo ./manage.sh install --mode=server
+```
+
+## Install the Service for Your Account (Sample3.sh)
+
+```bash
+./manage.sh install --mode=user
+```
+
+## Start, Stop and Check the Service (Sample4.sh)
+
+```bash
+./manage.sh status
+./manage.sh stop
+./manage.sh start
+./manage.sh list
+```
+
+## Install a Newer Version (Sample5.sh)
+
+```bash
+./manage.sh stop --all
+./manage.sh start --all
+```
+
+## Uninstall the Service (Sample6.sh)
+
+```bash
+./manage.sh uninstall
+./manage.sh uninstall --purge
+```
+
+## Several Services on One Machine (Sample7.sh)
+
+```bash
+sudo ./manage.sh install --mode=server --instance=reports --port=8441
+./manage.sh status --instance=reports
+sudo ./manage.sh stop --instance=reports
+sudo ./manage.sh uninstall --instance=reports
+```

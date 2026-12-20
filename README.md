@@ -128,6 +128,8 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 
 ## Documentation samples
 
+The `README.md` of a topic folder shows the code of every sample of the topic, under the name of its file and of its section.
+
 | Documentation topic | Samples |
 |---|---|
 | [Access a HTML Page Using GET and POST HTTP Methods](docs-samples/access-html-pages-with-get-and-post) | 1 |
@@ -269,6 +271,10 @@ Each solution holds the quickstarts, the ASP.NET Core demo, the console demo and
 | [Using EvoPdf Next for .NET in Google Cloud Run](docs-samples/publish-to-google-cloud-run) | 7 |
 | [Using EvoPdf Next for .NET in Kubernetes](docs-samples/publish-to-kubernetes) | 7 |
 | [Using EvoPdf Next for .NET on  Azure App Service for Linux](docs-samples/publish-to-azure-app-service-linux) | 5 |
+
+## DinkToPdf code on the EvoPdf Next engine
+
+[`migration/dinktopdf`](migration/dinktopdf) has `DinkToPdfAdapter.cs`, one source file with the class names of DinkToPdf and Haukcode.WkHtmlToPdfDotNet over EvoPdf Next: an existing project keeps its code and no longer needs wkhtmltopdf. The folder has a console sample and the list of settings and differences.
 
 ## Related
 - [EvoPdf Next documentation](https://www.evopdf.com/help/evopdf-next-dotnet/), [All components](https://www.evopdf.com/evopdf-next-dotnet), [NuGet packages](https://www.nuget.org/profiles/EvoPdf)

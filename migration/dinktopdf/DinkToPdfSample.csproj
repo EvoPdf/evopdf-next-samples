@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EvoPdf.Next.Samples.Migration</RootNamespace>
+    <AssemblyName>DinkToPdfSample</AssemblyName>
+    <!-- for Haukcode.WkHtmlToPdfDotNet code: the classes of the adapter in the WkHtmlToPdfDotNet namespaces -->
+    <!-- <DefineConstants>$(DefineConstants);WKHTMLTOPDFDOTNET</DefineConstants> -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- the package of the platform the application runs on: EvoPdf.Next.Windows, EvoPdf.Next.Windows.Arm64,
+         EvoPdf.Next.Linux, EvoPdf.Next.Linux.Arm64, EvoPdf.Next.MacOS, or EvoPdf.Next for all of them -->
+    <PackageReference Include="EvoPdf.Next.Windows" Version="15.4.1" />
+  </ItemGroup>
+
+</Project>

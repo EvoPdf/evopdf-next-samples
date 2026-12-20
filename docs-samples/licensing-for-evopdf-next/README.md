@@ -7,3 +7,11 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/licensing-for-
 | File | Section | Lines |
 | --- | --- | --- |
 | `Sample1.cs` | Setting the Global License Key | 3 |
+
+## Setting the Global License Key (Sample1.cs)
+
+```csharp
+// Set the license key received after purchase to use the converter in licensed mode.
+// Leave it unset to use the library in demo mode.
+Licensing.LicenseKey = "your-license-key";
+```

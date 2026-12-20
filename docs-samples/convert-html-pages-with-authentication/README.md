@@ -8,3 +8,30 @@ Source topic: https://www.evopdf.com/help/evopdf-next-dotnet/html/convert-html-p
 | --- | --- | --- |
 | `Sample1.cs` | Code Sample - Explicitly Set the Authentication Options | 11 |
 | `Sample2.cs` | Code Sample - Explicitly Set the Forms Authentication Cookie | 6 |
+
+## Code Sample - Explicitly Set the Authentication Options (Sample1.cs)
+
+```csharp
+// Create the HTML to PDF converter
+HtmlToPdfConverter htmlToPdfConverter = new HtmlToPdfConverter();
+// Set authentication options
+htmlToPdfConverter.AuthenticationOptions.Username = username;
+htmlToPdfConverter.AuthenticationOptions.Password = password;
+
+// Create the HTML to Image converter
+HtmlToImageConverter htmlToImageConverter = new HtmlToImageConverter();
+// Set authentication options
+htmlToImageConverter.AuthenticationOptions.Username = username;
+htmlToImageConverter.AuthenticationOptions.Password = password;
+```
+
+## Code Sample - Explicitly Set the Forms Authentication Cookie (Sample2.cs)
+
+```csharp
+HtmlToPdfConverter htmlToPdfConverter = new HtmlToPdfConverter();
+
+// Add the authentication cookie to request
+htmlToPdfConverter.HttpRequestCookies.Add(AuthCookieName, AuthCookieValue);
+
+htmlToPdfConverter.ConvertUrl(urlToConvert);
+```
